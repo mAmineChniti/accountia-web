@@ -11,6 +11,10 @@ export default async function CollectionsPage({
   const dictionary = await getDictionary(lang);
 
   return (
-    <CollectionsDashboard businessId={businessId} dictionary={dictionary} />
+    <CollectionsDashboard
+      businessId={businessId}
+      dictionary={dictionary}
+      lang={lang}
+    />
   );
 }

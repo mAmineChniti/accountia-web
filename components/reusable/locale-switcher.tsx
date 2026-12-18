@@ -30,7 +30,11 @@ const handleLocaleChange = async (newLocale: Locale) => {
   await setLocale(newLocale);
 };
 
-export default function LocaleSwitcher() {
+export default function LocaleSwitcher({
+  label = 'Switch language',
+}: {
+  label?: string;
+} = {}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -42,7 +46,7 @@ export default function LocaleSwitcher() {
   };
 
   const handleLocaleClick = async (locale: Locale, href: string) => {
-    handleLocaleChange(locale).catch(() => {});
+    await handleLocaleChange(locale).catch(() => {});
     router.push(href);
   };
 
@@ -59,10 +63,10 @@ export default function LocaleSwitcher() {
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="icon" className="w-auto px-3">
           <Globe className="h-[1.2rem] w-[1.2rem]" />
-          <span className="ml-2 hidden text-sm font-medium sm:inline">
+          <span className="ms-2 hidden text-sm font-medium sm:inline">
             {localeFlags[currentLocale]} {localeNames[currentLocale]}
           </span>
-          <span className="sr-only">Switch language</span>
+          <span className="sr-only">{label}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -77,10 +81,10 @@ export default function LocaleSwitcher() {
               }
             >
               <div className="flex items-center">
-                <span className="mr-2">{localeFlags[locale]}</span>
+                <span className="me-2">{localeFlags[locale]}</span>
                 <span>{localeNames[locale]}</span>
                 {isActive && (
-                  <span className="text-muted-foreground ml-auto text-xs">
+                  <span className="text-muted-foreground ms-auto text-xs">
                     ✓
                   </span>
                 )}

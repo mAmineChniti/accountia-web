@@ -48,7 +48,9 @@
       "deleteTitle": "Delete Account",
       "deleteDescription": "Are you sure you want to delete your account? This action cannot be undone.",
       "deleteConfirmButton": "Delete",
-      "deleteError": "Failed to delete account"
+      "deleteError": "Failed to delete account",
+      "selectDate": "Select date",
+      "notSet": "Not set"
     },
     "forgotPassword": {
       "title": "Forgot Password",
@@ -539,7 +541,18 @@
         "statusError": "Unable to verify Stripe status.",
         "error": "Error",
         "onboardingUrlMissing": "No onboarding URL received. Please try again."
-      }
+      },
+      "descriptionPlaceholder": "Invoice description or notes...",
+      "paymentTermsPlaceholder": "Net 30, Due on receipt, etc.",
+      "recipientNamePlaceholder": "John Doe or Company Name",
+      "recipientEmailPlaceholder": "john@example.com",
+      "selectProductPlaceholder": "Select product",
+      "itemDescriptionPlaceholder": "Item description...",
+      "noBusinessesFound": "No businesses found",
+      "noClientsFound": "No clients found",
+      "pdfFormat": "PDF (.pdf)",
+      "subtotalLabel": "Subtotal:",
+      "backLabel": "Go back"
     },
     "businessApplication": {
       "title": "Apply for Business Access",
@@ -801,7 +814,8 @@
       "success": "Portal link generated successfully",
       "error": "Failed to generate link",
       "requiredEmail": "Client email is required",
-      "accessRestricted": "Only owners and admins can generate portal links."
+      "accessRestricted": "Only owners and admins can generate portal links.",
+      "copyLink": "Copy portal link"
     },
     "clientPortal": {
       "title": "Client Portal",
@@ -984,7 +998,6 @@
       "dueColumn": "Due",
       "retry": "Retry",
       "cancelling": "Cancelling...",
-
       "grossProfit": "Gross Profit",
       "totalJournalEntries": "Total journal entries",
       "statusLabel": "Status",
@@ -1122,7 +1135,9 @@
         "days": "{days} days",
         "actionQueue": "Action queue",
         "prioritizedByAi": "Prioritized by AI"
-      }
+      },
+      "importFormatCsv": "CSV (.csv)",
+      "importFormatExcel": "Excel (.xls, .xlsx)"
     },
     "businessPurchaseOrders": {
       "title": "Purchase Orders",
@@ -1170,7 +1185,9 @@
       "columnOrdered": "Ordered",
       "columnAlreadyRcvd": "Already Rcvd",
       "columnReceivingNow": "Receiving Now",
-      "saveReceipt": "Save Receipt"
+      "saveReceipt": "Save Receipt",
+      "noVendors": "No vendors — add one first",
+      "selectVendor": "Select vendor…"
     },
     "businessVendors": {
       "title": "Vendors",
@@ -1201,7 +1218,12 @@
       "columnOrders": "Orders",
       "columnTotalSpend": "Total Spend",
       "columnStatus": "Status",
-      "delete": "Delete"
+      "delete": "Delete",
+      "createSuccess": "Vendor created",
+      "createError": "Failed to create vendor",
+      "deleteSuccess": "Vendor deleted",
+      "deleteError": "Failed to delete vendor",
+      "nameRequired": "Vendor name is required"
     },
     "recurringInvoices": {
       "title": "Recurring Invoices",
@@ -1240,7 +1262,15 @@
       "columnStatus": "Status",
       "pause": "Pause",
       "resume": "Resume",
-      "deleteSchedule": "Delete Schedule"
+      "deleteSchedule": "Delete Schedule",
+      "namePlaceholder": "e.g. Monthly SaaS subscription",
+      "maxInvoicesPlaceholder": "e.g. 12",
+      "recipientNamePlaceholder": "Client company / person",
+      "recipientEmailPlaceholder": "client@example.com",
+      "notesPlaceholder": "Internal notes...",
+      "selectProductPlaceholder": "Select a product…",
+      "noProductsFound": "No products found — add products first",
+      "selectedLabel": "Selected:"
     },
     "businessExpenses": {
       "title": "Expenses",
@@ -1357,6 +1387,43 @@
       "emptyState": "No invoices in this category.",
       "columnInvoice": "Invoice",
       "days": "{days} days"
+    },
+    "vatReport": {
+      "title": "VAT Compliance Reports",
+      "description": "Generate VAT reports for tax filing. Standard Tunisia VAT rate: 19%",
+      "reportParameters": "Report Parameters",
+      "period": "Period",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly",
+      "customRange": "Custom Range",
+      "year": "Year",
+      "month": "Month",
+      "quarter": "Quarter",
+      "quarterShort": "Q{quarter}",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "generateReport": "Generate Report",
+      "failedToGenerate": "Failed to generate report",
+      "taxableRevenue": "Taxable Revenue",
+      "outputVatCollected": "Output VAT Collected",
+      "inputVatPaid": "Input VAT Paid",
+      "netVatPayable": "Net VAT Payable",
+      "exportCsv": "Export CSV",
+      "exportPdf": "Export PDF",
+      "vatBreakdownCount": "VAT Breakdown — {count} invoices",
+      "noInvoices": "No invoices found for this period",
+      "columnInvoice": "Invoice #",
+      "columnDate": "Date",
+      "columnClient": "Client",
+      "columnNet": "Net Amount",
+      "columnVat": "VAT (19%)",
+      "columnGross": "Gross",
+      "columnStatus": "Status",
+      "total": "Total",
+      "pdfReportTitle": "VAT Compliance Report",
+      "pdfGenerated": "Generated",
+      "pdfSummary": "Summary"
     }
   },
   "errorMessages": {
@@ -1433,7 +1500,10 @@
     "logout": "Sign out of your account",
     "perfectForNewBusinesses": "Perfect for new businesses",
     "mostPopularChoice": "Most popular choice",
-    "advancedFeatures": "Advanced features for large organizations"
+    "advancedFeatures": "Advanced features for large organizations",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
   },
   "brand": {
     "name": "Accountia",
@@ -1442,7 +1512,12 @@
   "a11y": {
     "mainNav": "Main navigation",
     "toggleMenu": "Toggle menu",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "actions": "Actions",
+    "toggleBusinessDetails": "Toggle {name} details",
+    "chatMessages": "Chat messages",
+    "clearSearch": "Clear search",
+    "copyLink": "Copy link"
   },
   "admin": {
     "title": "Admin Dashboard",

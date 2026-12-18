@@ -258,18 +258,20 @@ export function CreateBusinessInvoicePage({
         <div className="space-y-1">
           <div className="flex items-center gap-3">
             <Button
+              type="button"
               variant="ghost"
               size="sm"
               onClick={() => router.back()}
               className="h-8 w-8 p-0"
+              aria-label={t.backLabel}
             >
-              <ArrowLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
             </Button>
             <h1 className="text-3xl font-bold tracking-tight">
               {t.createInvoiceButton}
             </h1>
           </div>
-          <p className="text-muted-foreground ml-11">
+          <p className="text-muted-foreground ms-11">
             {t.createInvoiceDescription}
           </p>
         </div>
@@ -284,7 +286,7 @@ export function CreateBusinessInvoicePage({
           onClick={() => setIsImportModalOpen(true)}
           disabled={isCreating}
         >
-          <Upload className="mr-2 h-4 w-4" />
+          <Upload className="me-2 h-4 w-4" />
           {t.importInvoices}
         </Button>
       </div>
@@ -312,9 +314,9 @@ export function CreateBusinessInvoicePage({
                           <FormControl>
                             <Button
                               variant="outline"
-                              className="w-full justify-start text-left font-normal"
+                              className="w-full justify-start text-start font-normal"
                             >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              <CalendarIcon className="me-2 h-4 w-4" />
                               {field.value
                                 ? format(new Date(field.value), 'PPP')
                                 : 'Pick a date'}
@@ -352,9 +354,9 @@ export function CreateBusinessInvoicePage({
                           <FormControl>
                             <Button
                               variant="outline"
-                              className="w-full justify-start text-left font-normal"
+                              className="w-full justify-start text-start font-normal"
                             >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              <CalendarIcon className="me-2 h-4 w-4" />
                               {field.value
                                 ? format(new Date(field.value), 'PPP')
                                 : 'Pick a date'}
@@ -420,7 +422,7 @@ export function CreateBusinessInvoicePage({
                     </FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Invoice description or notes..."
+                        placeholder={t.descriptionPlaceholder}
                         rows={3}
                         {...field}
                       />
@@ -440,7 +442,7 @@ export function CreateBusinessInvoicePage({
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Net 30, Due on receipt, etc."
+                        placeholder={t.paymentTermsPlaceholder}
                         {...field}
                       />
                     </FormControl>
@@ -537,16 +539,20 @@ export function CreateBusinessInvoicePage({
                         <ComboboxContent>
                           <ComboboxList>
                             {isLoadingBusinesses ? (
-                              <ComboboxEmpty>Loading...</ComboboxEmpty>
+                              <ComboboxEmpty>
+                                {dictionary.common.loading}
+                              </ComboboxEmpty>
                             ) : otherBusinesses.length === 0 ? (
-                              <ComboboxEmpty>No businesses found</ComboboxEmpty>
+                              <ComboboxEmpty>
+                                {t.noBusinessesFound}
+                              </ComboboxEmpty>
                             ) : (
                               otherBusinesses.map((business) => (
                                 <ComboboxItem
                                   key={business.id}
                                   value={business.id}
                                 >
-                                  <Building2 className="text-muted-foreground mr-2 h-4 w-4" />
+                                  <Building2 className="text-muted-foreground me-2 h-4 w-4" />
                                   <div className="flex flex-col">
                                     <span className="font-medium">
                                       {business.name}
@@ -599,13 +605,15 @@ export function CreateBusinessInvoicePage({
                         <ComboboxContent>
                           <ComboboxList>
                             {isLoadingClients ? (
-                              <ComboboxEmpty>Loading...</ComboboxEmpty>
+                              <ComboboxEmpty>
+                                {dictionary.common.loading}
+                              </ComboboxEmpty>
                             ) : clients.length === 0 ? (
-                              <ComboboxEmpty>No clients found</ComboboxEmpty>
+                              <ComboboxEmpty>{t.noClientsFound}</ComboboxEmpty>
                             ) : (
                               clients.map((client) => (
                                 <ComboboxItem key={client.id} value={client.id}>
-                                  <User className="text-muted-foreground mr-2 h-4 w-4" />
+                                  <User className="text-muted-foreground me-2 h-4 w-4" />
                                   <div className="flex flex-col">
                                     <span className="font-medium">
                                       {`${client.firstName || ''} ${client.lastName || ''}`.trim()}
@@ -638,7 +646,7 @@ export function CreateBusinessInvoicePage({
                         <FormControl>
                           <Input
                             type="email"
-                            placeholder="john@example.com"
+                            placeholder={t.recipientEmailPlaceholder}
                             {...field}
                           />
                         </FormControl>
@@ -655,7 +663,7 @@ export function CreateBusinessInvoicePage({
                         <FormLabel>{t.recipientNameLabel} *</FormLabel>
                         <FormControl>
                           <Input
-                            placeholder="John Doe or Company Name"
+                            placeholder={t.recipientNamePlaceholder}
                             {...field}
                           />
                         </FormControl>
@@ -680,7 +688,7 @@ export function CreateBusinessInvoicePage({
                   onClick={handleAddLineItem}
                   disabled={isCreating}
                 >
-                  <Plus className="mr-2 h-4 w-4" />
+                  <Plus className="me-2 h-4 w-4" />
                   {t.addLineItemButton}
                 </Button>
               </div>
@@ -714,7 +722,11 @@ export function CreateBusinessInvoicePage({
                                   >
                                     <FormControl>
                                       <SelectTrigger>
-                                        <SelectValue placeholder="Select product" />
+                                        <SelectValue
+                                          placeholder={
+                                            t.selectProductPlaceholder
+                                          }
+                                        />
                                       </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
@@ -795,7 +807,7 @@ export function CreateBusinessInvoicePage({
                               </FormLabel>
                               <FormControl>
                                 <Textarea
-                                  placeholder="Item description..."
+                                  placeholder={t.itemDescriptionPlaceholder}
                                   rows={2}
                                   {...field}
                                 />
@@ -815,15 +827,15 @@ export function CreateBusinessInvoicePage({
                             disabled={fields.length === 1 || isCreating}
                             className="text-destructive hover:text-destructive"
                           >
-                            <Trash2 className="mr-2 h-4 w-4" />
+                            <Trash2 className="me-2 h-4 w-4" />
                             {t.removeLabel}
                           </Button>
                         </div>
 
                         {/* Line Item Total */}
-                        <div className="border-t pt-4 text-right">
+                        <div className="border-t pt-4 text-end">
                           <p className="text-muted-foreground text-sm">
-                            Subtotal:{' '}
+                            {t.subtotalLabel}{' '}
                             {(
                               (lineItems[index]?.quantity || 0) *
                               (lineItems[index]?.unitPrice || 0)
@@ -876,12 +888,12 @@ export function CreateBusinessInvoicePage({
             >
               {isCreating ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" />
                   {t.creatingLabel}
                 </>
               ) : (
                 <>
-                  <Check className="mr-2 h-4 w-4" />
+                  <Check className="me-2 h-4 w-4" />
                   {t.createLabel}
                 </>
               )}

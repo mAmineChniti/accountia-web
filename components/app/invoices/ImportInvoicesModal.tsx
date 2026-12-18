@@ -258,7 +258,7 @@ export function ImportInvoicesModal({
                   ? t.importFailed || 'Import Failed'
                   : t.importSuccess || 'Import Completed'}
               </p>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Card className="bg-green-50 dark:bg-green-950/30">
                   <CardContent className="pt-6">
                     <div className="text-center">
@@ -369,51 +369,29 @@ export function ImportInvoicesModal({
                 <div className="flex gap-3">
                   <AlertCircle className="h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
                   <div className="text-sm text-blue-800 dark:text-blue-300">
-                    <p className="mb-2 font-medium">
-                      {t.fileFormatTitle || 'Supported Formats'}
-                    </p>
+                    <p className="mb-2 font-medium">{t.fileFormatTitle}</p>
                     <ul className="space-y-1 text-xs">
-                      <li>• {t.csvFormat || 'CSV (.csv)'}</li>
-                      <li>• {t.excelFormat || 'Excel (.xls, .xlsx)'}</li>
-                      <li>• PDF (.pdf)</li>
+                      <li>• {t.csvFormat}</li>
+                      <li>• {t.excelFormat}</li>
+                      <li>• {t.pdfFormat}</li>
                     </ul>
                     <p className="mt-2 text-xs font-semibold">
-                      {t.requiredColumnsLabel || 'Required columns:'}
+                      {t.requiredColumnsLabel}
                     </p>
                     <ul className="space-y-1 text-xs">
-                      <li>
-                        •{' '}
-                        {t.requiredColumnsList ||
-                          'invoiceNumber, recipientType, issuedDate, dueDate'}
-                      </li>
+                      <li>• {t.requiredColumnsList}</li>
                     </ul>
                     <p className="mt-2 text-xs font-semibold">
-                      {t.optionalColumnsLabel || 'Optional columns:'}
+                      {t.optionalColumnsLabel}
                     </p>
                     <ul className="space-y-1 text-xs">
-                      <li>
-                        •{' '}
-                        {t.optionalColumnsLine1 ||
-                          'recipientPlatformId, recipientEmail, recipientDisplayName'}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t.optionalColumnsLine2 ||
-                          'productIds, productNames, quantities, unitPrices'}
-                      </li>
-                      <li>
-                        •{' '}
-                        {t.optionalColumnsLine3 ||
-                          'description, paymentTerms, currency'}
-                      </li>
+                      <li>• {t.optionalColumnsLine1}</li>
+                      <li>• {t.optionalColumnsLine2}</li>
+                      <li>• {t.optionalColumnsLine3}</li>
                     </ul>
-                    <p className="mt-2 text-xs">
-                      {t.fileRequirements ||
-                        'Recipient type rules: PLATFORM_BUSINESS requires platformId, PLATFORM_INDIVIDUAL/EXTERNAL requires email. EXTERNAL also requires displayName.'}
-                    </p>
+                    <p className="mt-2 text-xs">{t.fileRequirements}</p>
                     <p className="mt-2 text-xs text-blue-700 dark:text-blue-200">
-                      {t.productIdsRequiredNote ||
-                        'For invoice import, fill productIds with valid product IDs. productNames alone may not be enough for the importer to match line items.'}
+                      {t.productIdsRequiredNote}
                     </p>
                   </div>
                 </div>

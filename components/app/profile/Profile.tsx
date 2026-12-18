@@ -377,7 +377,10 @@ export default function Profile({
           <CardHeader className="flex flex-row items-center gap-6 pb-4">
             <Avatar className="h-24 w-24">
               {userData?.profilePicture ? (
-                <AvatarImage src={userData.profilePicture} alt="Profile" />
+                <AvatarImage
+                  src={userData.profilePicture}
+                  alt={dictionary.pages.profile.title}
+                />
               ) : (
                 <AvatarFallback className="text-3xl font-semibold">
                   {userData?.firstName?.[0] || userData?.username?.[0] || 'U'}
@@ -592,16 +595,18 @@ export default function Profile({
                                     <Button
                                       variant="outline"
                                       className={cn(
-                                        'w-full pl-3 text-left font-normal',
+                                        'w-full ps-3 text-start font-normal',
                                         !field.value && 'text-muted-foreground'
                                       )}
                                     >
                                       {field.value ? (
                                         formatDateLong(field.value)
                                       ) : (
-                                        <span>Select date</span>
+                                        <span>
+                                          {dictionary.pages.profile.selectDate}
+                                        </span>
                                       )}
-                                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                      <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                                     </Button>
                                   </PopoverTrigger>
                                   <PopoverContent
@@ -639,7 +644,7 @@ export default function Profile({
                                   value={
                                     field.value
                                       ? formatDateLong(field.value)
-                                      : 'Not set'
+                                      : dictionary.pages.profile.notSet
                                   }
                                   disabled
                                   readOnly
@@ -689,7 +694,7 @@ export default function Profile({
                             size="lg"
                             className="px-8"
                           >
-                            <Save className="mr-2 h-4 w-4" />
+                            <Save className="me-2 h-4 w-4" />
                             {dictionary.pages.profile.saveButton}
                           </Button>
                           <Button
@@ -729,7 +734,7 @@ export default function Profile({
                           size="lg"
                           className="px-8"
                         >
-                          <Pencil className="mr-2 h-4 w-4" />
+                          <Pencil className="me-2 h-4 w-4" />
                           {dictionary.pages.profile.editButton}
                         </Button>
                       )}
@@ -771,12 +776,13 @@ export default function Profile({
                                   {...field}
                                   autoComplete="new-password"
                                   disabled={!securityEditMode}
+                                  className="pe-10"
                                 />
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon"
-                                  className="absolute top-1 right-1 h-8 w-8"
+                                  className="absolute end-1 top-1 h-8 w-8"
                                   onClick={() => setShowPassword((v) => !v)}
                                   aria-label={
                                     showPassword
@@ -815,12 +821,13 @@ export default function Profile({
                                   {...field}
                                   autoComplete="new-password"
                                   disabled={!securityEditMode}
+                                  className="pe-10"
                                 />
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon"
-                                  className="absolute top-1 right-1 h-8 w-8"
+                                  className="absolute end-1 top-1 h-8 w-8"
                                   onClick={() =>
                                     setShowConfirmPassword((v) => !v)
                                   }
@@ -854,7 +861,7 @@ export default function Profile({
                             size="lg"
                             className="px-8"
                           >
-                            <Save className="mr-2 h-4 w-4" />
+                            <Save className="me-2 h-4 w-4" />
                             {dictionary.pages.profile.saveButton}
                           </Button>
                           <Button
@@ -892,7 +899,7 @@ export default function Profile({
                           size="lg"
                           className="px-8"
                         >
-                          <Pencil className="mr-2 h-4 w-4" />
+                          <Pencil className="me-2 h-4 w-4" />
                           {dictionary.pages.profile.editButton}
                         </Button>
                       )}

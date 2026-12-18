@@ -242,7 +242,7 @@ export function ClientPortal({
                     </Button>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                    <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                       <div>
                         <p className="text-muted-foreground">{t.from}</p>
                         <p className="font-medium">

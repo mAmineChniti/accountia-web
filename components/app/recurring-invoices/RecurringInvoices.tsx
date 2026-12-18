@@ -49,6 +49,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Select,
   SelectContent,
@@ -58,10 +59,12 @@ import {
 } from '@/components/ui/select';
 
 const STATUS_COLORS: Record<string, string> = {
-  active: 'bg-green-100 text-green-700',
-  paused: 'bg-yellow-100 text-yellow-700',
-  cancelled: 'bg-red-100 text-red-700',
-  completed: 'bg-blue-100 text-blue-700',
+  active:
+    'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+  paused:
+    'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+  cancelled: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+  completed: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
 };
 
 const FREQUENCIES = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'];
@@ -290,23 +293,24 @@ export function RecurringInvoices({
             <div className="space-y-4 py-2">
               {/* Name */}
               <div className="space-y-1">
-                <Label>{d.scheduleName}</Label>
+                <Label htmlFor="schedule-name">{d.scheduleName}</Label>
                 <Input
-                  placeholder="e.g. Monthly SaaS subscription"
+                  id="schedule-name"
+                  placeholder={d.namePlaceholder}
                   value={form.name}
                   onChange={(e) => set('name', e.target.value)}
                 />
               </div>
 
               {/* Frequency + Start */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <Label>{d.frequency}</Label>
+                  <Label htmlFor="frequency">{d.frequency}</Label>
                   <Select
                     value={form.frequency}
                     onValueChange={(v) => set('frequency', v)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="frequency">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -319,8 +323,9 @@ export function RecurringInvoices({
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>{d.startDate}</Label>
+                  <Label htmlFor="start-date">{d.startDate}</Label>
                   <Input
+                    id="start-date"
                     type="date"
                     value={form.startDate}
                     onChange={(e) => set('startDate', e.target.value)}
@@ -330,12 +335,12 @@ export function RecurringInvoices({
 
               {/* End Condition */}
               <div className="space-y-1">
-                <Label>End Condition</Label>
+                <Label htmlFor="end-condition">{d.endCondition}</Label>
                 <Select
                   value={form.endCondition}
                   onValueChange={(v) => set('endCondition', v)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="end-condition">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -349,11 +354,12 @@ export function RecurringInvoices({
               </div>
               {form.endCondition === 'after_occurrences' && (
                 <div className="space-y-1">
-                  <Label>{d.maxInvoices}</Label>
+                  <Label htmlFor="max-invoices">{d.maxInvoices}</Label>
                   <Input
+                    id="max-invoices"
                     type="number"
                     min="1"
-                    placeholder="e.g. 12"
+                    placeholder={d.maxInvoicesPlaceholder}
                     value={form.maxOccurrences}
                     onChange={(e) => set('maxOccurrences', e.target.value)}
                   />
@@ -361,8 +367,9 @@ export function RecurringInvoices({
               )}
               {form.endCondition === 'by_date' && (
                 <div className="space-y-1">
-                  <Label>{d.endDate}</Label>
+                  <Label htmlFor="end-date">{d.endDate}</Label>
                   <Input
+                    id="end-date"
                     type="date"
                     value={form.endDate}
                     onChange={(e) => set('endDate', e.target.value)}
@@ -371,23 +378,25 @@ export function RecurringInvoices({
               )}
 
               {/* Recipient */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <Label>{d.recipientName}</Label>
+                  <Label htmlFor="recipient-name">{d.recipientName}</Label>
                   <Input
-                    placeholder="Client company / person"
+                    id="recipient-name"
+                    placeholder={d.recipientNamePlaceholder}
                     value={form.recipientName}
                     onChange={(e) => set('recipientName', e.target.value)}
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label>
+                  <Label htmlFor="recipient-email">
                     {d.recipientEmail}{' '}
                     <span className="text-destructive">*</span>
                   </Label>
                   <Input
+                    id="recipient-email"
                     type="email"
-                    placeholder="client@example.com"
+                    placeholder={d.recipientEmailPlaceholder}
                     value={form.recipientEmail}
                     onChange={(e) => set('recipientEmail', e.target.value)}
                   />
@@ -396,8 +405,8 @@ export function RecurringInvoices({
 
               {/* Line item — product selector */}
               <div className="space-y-1">
-                <Label>
-                  Product / Service <span className="text-destructive">*</span>
+                <Label htmlFor="product-service">
+                  {d.productService} <span className="text-destructive">*</span>
                 </Label>
                 <Select
                   value={form.productId}
@@ -413,12 +422,12 @@ export function RecurringInvoices({
                     }
                   }}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="product-service">
                     <SelectValue
                       placeholder={
                         products.length === 0
-                          ? 'No products found — add products first'
-                          : 'Select a product…'
+                          ? d.noProductsFound
+                          : d.selectProductPlaceholder
                       }
                     />
                   </SelectTrigger>
@@ -436,14 +445,15 @@ export function RecurringInvoices({
                 </Select>
                 {form.productId && form.productName && (
                   <p className="text-muted-foreground text-xs">
-                    Selected: <strong>{form.productName}</strong>
+                    {d.selectedLabel} <strong>{form.productName}</strong>
                   </p>
                 )}
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="space-y-1">
-                  <Label>{d.quantity}</Label>
+                  <Label htmlFor="quantity">{d.quantity}</Label>
                   <Input
+                    id="quantity"
                     type="number"
                     min="1"
                     step="1"
@@ -452,8 +462,9 @@ export function RecurringInvoices({
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label>{d.unitPrice}</Label>
+                  <Label htmlFor="unit-price">{d.unitPrice}</Label>
                   <Input
+                    id="unit-price"
                     type="number"
                     min="0"
                     step="0.01"
@@ -463,8 +474,9 @@ export function RecurringInvoices({
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label>{d.amount}</Label>
+                  <Label htmlFor="amount">{d.amount}</Label>
                   <Input
+                    id="amount"
                     readOnly
                     value={lineAmount.toFixed(2)}
                     className="bg-muted"
@@ -473,10 +485,11 @@ export function RecurringInvoices({
               </div>
 
               {/* Settings */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <Label>{d.dueDays}</Label>
+                  <Label htmlFor="due-days">{d.dueDays}</Label>
                   <Input
+                    id="due-days"
                     type="number"
                     min="0"
                     value={form.dueDaysFromIssue}
@@ -484,12 +497,12 @@ export function RecurringInvoices({
                   />
                 </div>
                 <div className="flex items-end gap-2 pb-0.5">
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     id="autoIssue"
                     checked={form.autoIssue}
-                    onChange={(e) => set('autoIssue', e.target.checked)}
-                    className="h-4 w-4"
+                    onCheckedChange={(checked) =>
+                      set('autoIssue', checked === true)
+                    }
                   />
                   <Label
                     htmlFor="autoIssue"
@@ -501,9 +514,10 @@ export function RecurringInvoices({
               </div>
 
               <div className="space-y-1">
-                <Label>{d.descriptionOptional}</Label>
+                <Label htmlFor="description">{d.descriptionOptional}</Label>
                 <Input
-                  placeholder="Internal notes..."
+                  id="description"
+                  placeholder={d.notesPlaceholder}
                   value={form.description}
                   onChange={(e) => set('description', e.target.value)}
                 />
@@ -625,7 +639,8 @@ export function RecurringInvoices({
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 opacity-0 group-hover:opacity-100"
+                              className="h-8 w-8 opacity-100 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                              aria-label={dictionary.a11y.actions}
                             >
                               <MoreVertical className="h-4 w-4" />
                             </Button>

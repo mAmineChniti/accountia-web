@@ -1,5 +1,6 @@
 import { getDictionary } from '@/get-dictionary';
 import { type Locale } from '@/i18n-config';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -43,7 +44,7 @@ export default async function IndexPage({
       <section className="container mx-auto max-w-7xl px-6 py-24 lg:px-8 xl:py-32">
         <div className="mx-auto max-w-4xl text-center">
           <Badge variant="secondary" className="mb-6 px-3 py-1 text-sm">
-            <Zap className="mr-2 h-4 w-4" />
+            <Zap className="me-2 h-4 w-4" />
             {dictionary.pages.home.hero.badge}
           </Badge>
 
@@ -59,12 +60,21 @@ export default async function IndexPage({
           </p>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button size="lg" className="h-12 px-8 text-lg">
-              {dictionary.pages.home.hero.startTrial}
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <Button size="lg" className="h-12 px-8 text-lg" asChild>
+              <Link href={`/${lang}/register`}>
+                {dictionary.pages.home.hero.startTrial}
+                <ArrowRight className="ms-2 h-5 w-5 rtl:rotate-180" />
+              </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-12 px-8 text-lg">
-              {dictionary.pages.home.hero.watchDemo}
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-12 px-8 text-lg"
+              asChild
+            >
+              <Link href={`/${lang}#features`}>
+                {dictionary.pages.home.hero.watchDemo}
+              </Link>
             </Button>
           </div>
 
@@ -105,7 +115,7 @@ export default async function IndexPage({
         </div>
       </section>
 
-      <section id="features" className="bg-muted/30 py-24">
+      <section id="features" className="bg-muted/30 scroll-mt-16 py-24">
         <div className="container mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto mb-20 max-w-3xl text-center">
             <h2 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
@@ -119,7 +129,10 @@ export default async function IndexPage({
           <div className="grid-auto-rows-fr grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card
+                  id="features-ai-insights"
+                  className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg"
+                >
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <Bot className="text-primary h-6 w-6" />
@@ -140,7 +153,7 @@ export default async function IndexPage({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg">
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <Calculator className="text-primary h-6 w-6" />
@@ -172,7 +185,10 @@ export default async function IndexPage({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card
+                  id="features-realtime-analytics"
+                  className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg"
+                >
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <BarChart3 className="text-primary h-6 w-6" />
@@ -198,7 +214,7 @@ export default async function IndexPage({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg">
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <FileText className="text-primary h-6 w-6" />
@@ -224,7 +240,7 @@ export default async function IndexPage({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg">
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <PieChart className="text-primary h-6 w-6" />
@@ -250,7 +266,7 @@ export default async function IndexPage({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full cursor-pointer border p-6 transition-all duration-300 hover:shadow-lg">
+                <Card className="group hover:border-primary/20 hover:shadow-primary/5 h-full border p-6 transition-all duration-300 hover:shadow-lg">
                   <CardHeader className="p-0">
                     <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
                       <Shield className="text-primary h-6 w-6" />
@@ -272,7 +288,7 @@ export default async function IndexPage({
         </div>
       </section>
 
-      <section id="solutions" className="py-24">
+      <section id="solutions" className="scroll-mt-16 py-24">
         <div className="container mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto mb-20 max-w-3xl text-center">
             <h2 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
@@ -328,7 +344,7 @@ export default async function IndexPage({
                     {dictionary.pages.home.solutions.startups.features.map(
                       (feature: string, index: number) => (
                         <li key={index} className="flex items-center text-base">
-                          <CheckCircle className="text-primary mr-3 h-5 w-5 shrink-0" />
+                          <CheckCircle className="text-primary me-3 h-5 w-5 shrink-0" />
                           <span>{feature}</span>
                         </li>
                       )
@@ -364,7 +380,7 @@ export default async function IndexPage({
                     {dictionary.pages.home.solutions.smallBusiness.features.map(
                       (feature: string, index: number) => (
                         <li key={index} className="flex items-center text-base">
-                          <CheckCircle className="text-primary mr-3 h-5 w-5 shrink-0" />
+                          <CheckCircle className="text-primary me-3 h-5 w-5 shrink-0" />
                           <span>{feature}</span>
                         </li>
                       )
@@ -397,7 +413,7 @@ export default async function IndexPage({
                     {dictionary.pages.home.solutions.enterprise.features.map(
                       (feature: string, index: number) => (
                         <li key={index} className="flex items-center text-base">
-                          <CheckCircle className="text-primary mr-3 h-5 w-5 shrink-0" />
+                          <CheckCircle className="text-primary me-3 h-5 w-5 shrink-0" />
                           <span>{feature}</span>
                         </li>
                       )
@@ -410,7 +426,10 @@ export default async function IndexPage({
         </div>
       </section>
 
-      <section className="bg-primary text-primary-foreground py-24">
+      <section
+        id="pricing"
+        className="bg-primary text-primary-foreground scroll-mt-16 py-24"
+      >
         <div className="container mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -424,16 +443,22 @@ export default async function IndexPage({
                 size="lg"
                 variant="secondary"
                 className="h-12 px-8 text-lg"
+                asChild
               >
-                {dictionary.pages.home.cta.startTrial}
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <Link href={`/${lang}/register`}>
+                  {dictionary.pages.home.cta.startTrial}
+                  <ArrowRight className="ms-2 h-5 w-5 rtl:rotate-180" />
+                </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="border-primary-foreground bg-primary/10 text-primary-foreground hover:bg-primary-foreground hover:text-primary h-12 px-8 text-lg"
+                asChild
               >
-                {dictionary.pages.home.cta.scheduleDemo}
+                <Link href={`/${lang}/register`}>
+                  {dictionary.pages.home.cta.scheduleDemo}
+                </Link>
               </Button>
             </div>
           </div>

@@ -281,7 +281,7 @@ export function BusinessExpenses({
 
   if (error) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10">
+      <div className="w-full space-y-6 px-4 py-10 sm:px-6 lg:px-8">
         <div className="bg-destructive/10 text-destructive flex items-center gap-3 rounded-lg p-4">
           <AlertCircle className="h-5 w-5" />
           <span className="text-sm">{d.failedToLoad}</span>
@@ -407,7 +407,7 @@ export function BusinessExpenses({
                       </FormItem>
                     )}
                   />
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="amount"
@@ -587,10 +587,10 @@ export function BusinessExpenses({
       {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative max-w-sm flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+          <Search className="text-muted-foreground absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder={d.searchPlaceholder}
-            className="pl-9"
+            className="ps-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -710,9 +710,11 @@ export function BusinessExpenses({
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
                                 <Button
+                                  type="button"
                                   variant="ghost"
                                   size="icon"
-                                  className="h-8 w-8 opacity-0 group-hover:opacity-100"
+                                  className="h-8 w-8 opacity-100 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                  aria-label={dictionary.a11y.actions}
                                 >
                                   <MoreVertical className="h-4 w-4" />
                                 </Button>

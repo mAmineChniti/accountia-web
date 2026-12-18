@@ -424,10 +424,10 @@ export function BusinessPurchaseOrders({
       {/* Filters */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative max-w-sm flex-1">
-          <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+          <Search className="text-muted-foreground absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder={d.searchPlaceholder}
-            className="pl-9"
+            className="ps-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -483,7 +483,7 @@ export function BusinessPurchaseOrders({
                     <TableHead className="font-semibold">
                       {d.columnExpected ?? 'Expected'}
                     </TableHead>
-                    <TableHead className="text-right font-semibold">
+                    <TableHead className="text-end font-semibold">
                       {d.columnTotal}
                     </TableHead>
                     <TableHead className="font-semibold">
@@ -521,7 +521,7 @@ export function BusinessPurchaseOrders({
                               ).toLocaleDateString()
                             : '—'}
                         </TableCell>
-                        <TableCell className="text-right font-medium">
+                        <TableCell className="text-end font-medium">
                           {po.totalAmount.toLocaleString(undefined, {
                             minimumFractionDigits: 2,
                           })}{' '}
@@ -541,9 +541,11 @@ export function BusinessPurchaseOrders({
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
                                 <Button
+                                  type="button"
                                   variant="ghost"
                                   size="icon"
-                                  className="h-8 w-8 opacity-0 group-hover:opacity-100"
+                                  className="h-8 w-8 opacity-100 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                  aria-label={dictionary.a11y.actions}
                                 >
                                   <MoreVertical className="h-4 w-4" />
                                 </Button>
@@ -668,9 +670,7 @@ export function BusinessPurchaseOrders({
                 <SelectTrigger>
                   <SelectValue
                     placeholder={
-                      vendors.length === 0
-                        ? 'No vendors — add one first'
-                        : 'Select vendor…'
+                      vendors.length === 0 ? d.noVendors : d.selectVendor
                     }
                   />
                 </SelectTrigger>
@@ -685,7 +685,7 @@ export function BusinessPurchaseOrders({
             </div>
 
             {/* Delivery + Notes */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
                 <Label>{d.expectedDelivery}</Label>
                 <Input
@@ -697,7 +697,7 @@ export function BusinessPurchaseOrders({
               <div className="space-y-1">
                 <Label>{d.notes}</Label>
                 <Input
-                  placeholder={d.notesPlaceholder ?? 'e.g. For new hires'}
+                  placeholder={d.notesPlaceholder}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                 />
@@ -713,16 +713,14 @@ export function BusinessPurchaseOrders({
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50">
                     <tr>
-                      <th className="p-2 text-left font-medium">
+                      <th className="p-2 text-start font-medium">
                         {d.lineItemDescription}
                       </th>
-                      <th className="w-20 p-2 text-right font-medium">
-                        {d.qty}
-                      </th>
-                      <th className="w-28 p-2 text-right font-medium">
+                      <th className="w-20 p-2 text-end font-medium">{d.qty}</th>
+                      <th className="w-28 p-2 text-end font-medium">
                         {d.unitPrice}
                       </th>
-                      <th className="w-24 p-2 text-right font-medium">
+                      <th className="w-24 p-2 text-end font-medium">
                         {d.amount}
                       </th>
                       <th className="w-8" />
@@ -782,7 +780,7 @@ export function BusinessPurchaseOrders({
                             <Input
                               type="number"
                               min="1"
-                              className="h-8 w-full border-0 bg-transparent px-1 text-right focus-visible:ring-0"
+                              className="h-8 w-full border-0 bg-transparent px-1 text-end focus-visible:ring-0"
                               value={line.orderedQuantity}
                               onChange={(e) =>
                                 updateLine(
@@ -798,14 +796,14 @@ export function BusinessPurchaseOrders({
                               type="number"
                               min="0"
                               step="0.01"
-                              className="h-8 w-full border-0 bg-transparent px-1 text-right focus-visible:ring-0"
+                              className="h-8 w-full border-0 bg-transparent px-1 text-end focus-visible:ring-0"
                               value={line.unitPrice}
                               onChange={(e) =>
                                 updateLine(idx, 'unitPrice', e.target.value)
                               }
                             />
                           </td>
-                          <td className="text-muted-foreground p-2 text-right">
+                          <td className="text-muted-foreground p-2 text-end">
                             {lineTotal.toLocaleString(undefined, {
                               minimumFractionDigits: 2,
                             })}
@@ -817,6 +815,7 @@ export function BusinessPurchaseOrders({
                               size="icon"
                               className="text-muted-foreground hover:text-destructive h-7 w-7"
                               onClick={() => removeLine(idx)}
+                              aria-label={dictionary.common.delete}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
@@ -827,10 +826,10 @@ export function BusinessPurchaseOrders({
                   </tbody>
                   <tfoot className="bg-muted/30 border-t">
                     <tr>
-                      <td colSpan={3} className="p-2 text-right font-semibold">
+                      <td colSpan={3} className="p-2 text-end font-semibold">
                         Total (TND)
                       </td>
-                      <td className="p-2 text-right font-bold">
+                      <td className="p-2 text-end font-bold">
                         {totalAmount.toLocaleString(undefined, {
                           minimumFractionDigits: 2,
                         })}
@@ -939,16 +938,16 @@ export function BusinessPurchaseOrders({
               <table className="w-full text-sm">
                 <thead className="bg-muted/50">
                   <tr>
-                    <th className="p-2 text-left font-medium">
+                    <th className="p-2 text-start font-medium">
                       {d.columnItem}
                     </th>
-                    <th className="w-20 p-2 text-right font-medium">
+                    <th className="w-20 p-2 text-end font-medium">
                       {d.columnOrdered}
                     </th>
-                    <th className="w-24 p-2 text-right font-medium">
+                    <th className="w-24 p-2 text-end font-medium">
                       {d.columnAlreadyRcvd}
                     </th>
-                    <th className="w-24 p-2 text-right font-medium">
+                    <th className="w-24 p-2 text-end font-medium">
                       {d.columnReceivingNow}
                     </th>
                   </tr>
@@ -957,10 +956,10 @@ export function BusinessPurchaseOrders({
                   {receiveDialog.po?.lineItems.map((item: POLineItem) => (
                     <tr key={item.id} className="border-t">
                       <td className="p-2">{item.productName}</td>
-                      <td className="text-muted-foreground p-2 text-right">
+                      <td className="text-muted-foreground p-2 text-end">
                         {item.orderedQuantity}
                       </td>
-                      <td className="text-muted-foreground p-2 text-right">
+                      <td className="text-muted-foreground p-2 text-end">
                         {item.receivedQuantity ?? 0}
                       </td>
                       <td className="p-1">
@@ -970,7 +969,7 @@ export function BusinessPurchaseOrders({
                           max={
                             item.orderedQuantity - (item.receivedQuantity ?? 0)
                           }
-                          className="h-8 w-full text-right"
+                          className="h-8 w-full text-end"
                           value={item.id ? (receivedQtys[item.id] ?? '0') : '0'}
                           onChange={(e) =>
                             item.id &&

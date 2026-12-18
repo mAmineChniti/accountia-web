@@ -914,7 +914,7 @@ export default function Invoices({
                 </div>
 
                 {/* Amount Section */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <div className="text-muted-foreground text-sm font-medium">
                       {t.columnAmount}
@@ -942,7 +942,7 @@ export default function Invoices({
                 </div>
 
                 {/* Dates Section */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <div className="text-muted-foreground text-sm font-medium">
                       {t.columnIssuedDate}

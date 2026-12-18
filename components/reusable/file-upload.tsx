@@ -218,6 +218,7 @@ function FileUpload(
                   onClick={handleClear}
                   disabled={disabled}
                   className="shrink-0"
+                  aria-label={dictionary.pages.invoices.clearButton}
                 >
                   <X className="h-4 w-4" />
                 </Button>

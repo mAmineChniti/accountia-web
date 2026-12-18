@@ -221,8 +221,8 @@ export function ImportProductsDialog({
                   <div className="text-sm text-blue-800 dark:text-blue-300">
                     <p className="mb-2 font-medium">{t.importFormatTitle}</p>
                     <ul className="space-y-1 text-xs">
-                      <li>• CSV (.csv)</li>
-                      <li>• Excel (.xls, .xlsx)</li>
+                      <li>• {t.importFormatCsv}</li>
+                      <li>• {t.importFormatExcel}</li>
                     </ul>
                     <p className="mt-2 text-xs font-semibold">
                       {t.importRequiredColumnsTitle}

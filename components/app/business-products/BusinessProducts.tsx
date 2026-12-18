@@ -445,10 +445,10 @@ export function BusinessProducts({
           {/* Search and Actions Bar */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative max-w-sm flex-1">
-              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+              <Search className="text-muted-foreground absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder={t.searchPlaceholder}
-                className="pl-9"
+                className="ps-9"
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
               />
@@ -512,7 +512,7 @@ export function BusinessProducts({
                     onClick={() => setIsBulkDeleteDialogOpen(true)}
                     disabled={bulkDeleteMutation.isPending}
                   >
-                    <Trash2 className="mr-2 h-4 w-4" />
+                    <Trash2 className="me-2 h-4 w-4" />
                     {t.deleteSelected}
                   </Button>
                 </div>
@@ -530,17 +530,17 @@ export function BusinessProducts({
                         <TableHead className="text-foreground font-semibold">
                           <Skeleton className="h-4 w-24" />
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
-                          <Skeleton className="ml-auto h-4 w-20" />
+                        <TableHead className="text-foreground text-end font-semibold">
+                          <Skeleton className="ms-auto h-4 w-20" />
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
-                          <Skeleton className="ml-auto h-4 w-20" />
+                        <TableHead className="text-foreground text-end font-semibold">
+                          <Skeleton className="ms-auto h-4 w-20" />
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
-                          <Skeleton className="ml-auto h-4 w-16" />
+                        <TableHead className="text-foreground text-end font-semibold">
+                          <Skeleton className="ms-auto h-4 w-16" />
                         </TableHead>
-                        <TableHead className="text-destructive w-12 text-right font-semibold">
-                          <Skeleton className="ml-auto h-4 w-8" />
+                        <TableHead className="text-destructive w-12 text-end font-semibold">
+                          <Skeleton className="ms-auto h-4 w-8" />
                         </TableHead>
                       </TableRow>
                     </TableHeader>
@@ -553,17 +553,17 @@ export function BusinessProducts({
                           <TableCell>
                             <Skeleton className="h-4 w-40" />
                           </TableCell>
-                          <TableCell className="text-right">
-                            <Skeleton className="ml-auto h-4 w-20" />
+                          <TableCell className="text-end">
+                            <Skeleton className="ms-auto h-4 w-20" />
                           </TableCell>
-                          <TableCell className="text-right">
-                            <Skeleton className="ml-auto h-4 w-20" />
+                          <TableCell className="text-end">
+                            <Skeleton className="ms-auto h-4 w-20" />
                           </TableCell>
-                          <TableCell className="text-right">
-                            <Skeleton className="ml-auto h-4 w-12" />
+                          <TableCell className="text-end">
+                            <Skeleton className="ms-auto h-4 w-12" />
                           </TableCell>
-                          <TableCell className="text-right">
-                            <Skeleton className="ml-auto h-4 w-8" />
+                          <TableCell className="text-end">
+                            <Skeleton className="ms-auto h-4 w-8" />
                           </TableCell>
                         </TableRow>
                       ))}
@@ -598,13 +598,13 @@ export function BusinessProducts({
                         <TableHead className="text-foreground hidden font-semibold md:table-cell">
                           {t.columnDescription}
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
+                        <TableHead className="text-foreground text-end font-semibold">
                           {t.columnUnitPrice}
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
+                        <TableHead className="text-foreground text-end font-semibold">
                           {t.columnCost}
                         </TableHead>
-                        <TableHead className="text-foreground text-right font-semibold">
+                        <TableHead className="text-foreground text-end font-semibold">
                           {t.columnQuantity}
                         </TableHead>
                         <TableHead className="w-[50px] font-semibold"></TableHead>
@@ -631,19 +631,19 @@ export function BusinessProducts({
                           <TableCell className="text-muted-foreground hidden max-w-xs truncate md:table-cell">
                             {product.description}
                           </TableCell>
-                          <TableCell className="text-right font-medium">
+                          <TableCell className="text-end font-medium">
                             {product.unitPrice.toLocaleString(lang, {
                               minimumFractionDigits: 2,
                             })}{' '}
                             {product.currency}
                           </TableCell>
-                          <TableCell className="text-right font-medium text-orange-600 dark:text-orange-400">
+                          <TableCell className="text-end font-medium text-orange-600 dark:text-orange-400">
                             {product.cost.toLocaleString(lang, {
                               minimumFractionDigits: 2,
                             })}{' '}
                             {product.currency}
                           </TableCell>
-                          <TableCell className="text-right">
+                          <TableCell className="text-end">
                             <span
                               className={cn(
                                 'inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold transition-colors',
@@ -985,9 +985,9 @@ export function BusinessProducts({
               disabled={bulkDeleteMutation.isPending}
             >
               {bulkDeleteMutation.isPending ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
               ) : (
-                <Trash2 className="mr-2 h-4 w-4" />
+                <Trash2 className="me-2 h-4 w-4" />
               )}
               {selectedProductIds.size > 1
                 ? t.confirmDeleteMultiple

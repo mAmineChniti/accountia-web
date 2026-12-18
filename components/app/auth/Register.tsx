@@ -210,7 +210,7 @@ export default function Register({
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <fieldset
-                className="grid grid-cols-2 gap-4"
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2"
                 aria-label={dictionary.pages.register.personalInfoLabel}
               >
                 <FormField
@@ -366,7 +366,7 @@ export default function Register({
                                   }
                                 </span>
                               )}
-                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                              <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -451,13 +451,14 @@ export default function Register({
                             aria-describedby="password-error"
                             aria-invalid={!!form.formState.errors.password}
                             autoComplete="new-password"
+                            className="pe-10"
                             {...field}
                           />
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="absolute top-1 right-1 h-8 w-8"
+                            className="absolute end-1 top-1 h-8 w-8"
                             onClick={() => setShowPassword((v) => !v)}
                             aria-label={
                               showPassword
@@ -505,13 +506,14 @@ export default function Register({
                               !!form.formState.errors.confirmPassword
                             }
                             autoComplete="new-password"
+                            className="pe-10"
                             {...field}
                           />
                           <Button
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="absolute top-1 right-1 h-8 w-8"
+                            className="absolute end-1 top-1 h-8 w-8"
                             onClick={() => setShowConfirmPassword((v) => !v)}
                             aria-label={
                               showConfirmPassword
@@ -541,22 +543,22 @@ export default function Register({
                   control={form.control}
                   name="acceptTerms"
                   render={({ field }) => (
-                    <FormItem className="flex flex-row items-start gap-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          id="acceptTerms"
-                          checked={field.value}
-                          onCheckedChange={(checked) => {
-                            if (typeof checked === 'boolean') {
-                              field.onChange(checked);
-                            }
-                          }}
-                          aria-describedby="acceptTerms-error"
-                          aria-invalid={!!form.formState.errors.acceptTerms}
-                          className="mt-0.5"
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
+                    <FormItem className="space-y-2">
+                      <div className="flex flex-row items-start gap-3">
+                        <FormControl>
+                          <Checkbox
+                            id="acceptTerms"
+                            checked={field.value}
+                            onCheckedChange={(checked) => {
+                              if (typeof checked === 'boolean') {
+                                field.onChange(checked);
+                              }
+                            }}
+                            aria-describedby="acceptTerms-error"
+                            aria-invalid={!!form.formState.errors.acceptTerms}
+                            className="mt-0.5"
+                          />
+                        </FormControl>
                         <FormLabel
                           htmlFor="acceptTerms"
                           className="cursor-pointer text-sm font-normal"

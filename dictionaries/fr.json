@@ -48,7 +48,9 @@
       "deleteTitle": "Supprimer le compte",
       "deleteDescription": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.",
       "deleteConfirmButton": "Supprimer",
-      "deleteError": "Échec de la suppression du compte"
+      "deleteError": "Échec de la suppression du compte",
+      "selectDate": "Sélectionner une date",
+      "notSet": "Non défini"
     },
     "forgotPassword": {
       "title": "Mot de passe oublié",
@@ -539,7 +541,18 @@
         "statusError": "Impossible de vérifier le statut Stripe.",
         "error": "Erreur",
         "onboardingUrlMissing": "Aucun lien d'onboarding reçu. Veuillez réessayer."
-      }
+      },
+      "descriptionPlaceholder": "Description ou notes de la facture...",
+      "paymentTermsPlaceholder": "Net 30, payable à réception, etc.",
+      "recipientNamePlaceholder": "Jean Dupont ou nom de l’entreprise",
+      "recipientEmailPlaceholder": "jean@example.com",
+      "selectProductPlaceholder": "Sélectionner un produit",
+      "itemDescriptionPlaceholder": "Description de l’article...",
+      "noBusinessesFound": "Aucune entreprise trouvée",
+      "noClientsFound": "Aucun client trouvé",
+      "pdfFormat": "PDF (.pdf)",
+      "subtotalLabel": "Sous-total :",
+      "backLabel": "Retour"
     },
     "businessApplication": {
       "title": "Demande d'accès entreprise",
@@ -801,7 +814,8 @@
       "success": "Lien du portail généré avec succès",
       "error": "Échec de la génération du lien",
       "requiredEmail": "L'e-mail du client est requis",
-      "accessRestricted": "Seuls les propriétaires et les administrateurs peuvent générer des liens de portail."
+      "accessRestricted": "Seuls les propriétaires et les administrateurs peuvent générer des liens de portail.",
+      "copyLink": "Copier le lien du portail"
     },
     "clientPortal": {
       "title": "Portail client",
@@ -984,7 +998,6 @@
       "dueColumn": "Échéance",
       "retry": "Réessayer",
       "cancelling": "Annulation...",
-
       "grossProfit": "Bénéfice brut",
       "totalJournalEntries": "Total des écritures",
       "statusLabel": "Statut",
@@ -1122,7 +1135,9 @@
         "days": "{days} jours",
         "actionQueue": "File d'action",
         "prioritizedByAi": "Priorisé par l'IA"
-      }
+      },
+      "importFormatCsv": "CSV (.csv)",
+      "importFormatExcel": "Excel (.xls, .xlsx)"
     },
     "businessPurchaseOrders": {
       "title": "Ordres d'achat",
@@ -1170,7 +1185,9 @@
       "columnOrdered": "Commandé",
       "columnAlreadyRcvd": "Déjà reçu",
       "columnReceivingNow": "Réception en cours",
-      "saveReceipt": "Enregistrer la réception"
+      "saveReceipt": "Enregistrer la réception",
+      "noVendors": "Aucun fournisseur — ajoutez-en un d’abord",
+      "selectVendor": "Sélectionner un fournisseur…"
     },
     "businessVendors": {
       "title": "Fournisseurs",
@@ -1201,7 +1218,12 @@
       "columnOrders": "Commandes",
       "columnTotalSpend": "Dépenses totales",
       "columnStatus": "Statut",
-      "delete": "Supprimer"
+      "delete": "Supprimer",
+      "createSuccess": "Fournisseur créé",
+      "createError": "Échec de la création du fournisseur",
+      "deleteSuccess": "Fournisseur supprimé",
+      "deleteError": "Échec de la suppression du fournisseur",
+      "nameRequired": "Le nom du fournisseur est requis"
     },
     "recurringInvoices": {
       "title": "Factures récurrentes",
@@ -1240,7 +1262,15 @@
       "columnStatus": "Statut",
       "pause": "Pause",
       "resume": "Reprendre",
-      "deleteSchedule": "Supprimer la planification"
+      "deleteSchedule": "Supprimer la planification",
+      "namePlaceholder": "ex. Abonnement SaaS mensuel",
+      "maxInvoicesPlaceholder": "ex. 12",
+      "recipientNamePlaceholder": "Entreprise / personne cliente",
+      "recipientEmailPlaceholder": "client@example.com",
+      "notesPlaceholder": "Notes internes...",
+      "selectProductPlaceholder": "Sélectionner un produit…",
+      "noProductsFound": "Aucun produit trouvé — ajoutez d’abord des produits",
+      "selectedLabel": "Sélectionné :"
     },
     "businessExpenses": {
       "title": "Dépenses",
@@ -1357,6 +1387,43 @@
       "emptyState": "Aucune facture dans cette catégorie.",
       "columnInvoice": "Facture",
       "days": "{days} jours"
+    },
+    "vatReport": {
+      "title": "Rapports de conformité TVA",
+      "description": "Générez des rapports de TVA pour vos déclarations fiscales. Taux de TVA standard en Tunisie : 19 %",
+      "reportParameters": "Paramètres du rapport",
+      "period": "Période",
+      "monthly": "Mensuel",
+      "quarterly": "Trimestriel",
+      "yearly": "Annuel",
+      "customRange": "Période personnalisée",
+      "year": "Année",
+      "month": "Mois",
+      "quarter": "Trimestre",
+      "quarterShort": "T{quarter}",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "generateReport": "Générer le rapport",
+      "failedToGenerate": "Échec de la génération du rapport",
+      "taxableRevenue": "Chiffre d’affaires imposable",
+      "outputVatCollected": "TVA collectée",
+      "inputVatPaid": "TVA déductible payée",
+      "netVatPayable": "TVA nette à payer",
+      "exportCsv": "Exporter CSV",
+      "exportPdf": "Exporter PDF",
+      "vatBreakdownCount": "Détail de la TVA — {count} factures",
+      "noInvoices": "Aucune facture trouvée pour cette période",
+      "columnInvoice": "N° de facture",
+      "columnDate": "Date",
+      "columnClient": "Client",
+      "columnNet": "Montant HT",
+      "columnVat": "TVA (19 %)",
+      "columnGross": "Montant TTC",
+      "columnStatus": "Statut",
+      "total": "Total",
+      "pdfReportTitle": "Rapport de conformité TVA",
+      "pdfGenerated": "Généré le",
+      "pdfSummary": "Résumé"
     }
   },
   "errorMessages": {
@@ -1433,7 +1500,10 @@
     "logout": "Se déconnecter de votre compte",
     "perfectForNewBusinesses": "Parfait pour les nouvelles entreprises",
     "mostPopularChoice": "Le choix le plus populaire",
-    "advancedFeatures": "Fonctionnalités avancées pour les grandes organisations"
+    "advancedFeatures": "Fonctionnalités avancées pour les grandes organisations",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système"
   },
   "brand": {
     "name": "Accountia",
@@ -1442,7 +1512,12 @@
   "a11y": {
     "mainNav": "Navigation principale",
     "toggleMenu": "Basculer le menu",
-    "mobileNav": "Navigation mobile"
+    "mobileNav": "Navigation mobile",
+    "actions": "Actions",
+    "toggleBusinessDetails": "Afficher/masquer les détails de {name}",
+    "chatMessages": "Messages du chat",
+    "clearSearch": "Effacer la recherche",
+    "copyLink": "Copier le lien"
   },
   "admin": {
     "title": "Tableau de bord administrateur",

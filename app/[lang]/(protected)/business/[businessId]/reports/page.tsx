@@ -9,5 +9,7 @@ export default async function ReportsPage({
 }) {
   const { lang, businessId } = await params;
   const dictionary = await getDictionary(lang);
-  return <VatReport businessId={businessId} dictionary={dictionary} />;
+  return (
+    <VatReport businessId={businessId} dictionary={dictionary} lang={lang} />
+  );
 }

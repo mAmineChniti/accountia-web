@@ -89,7 +89,7 @@ export default function Navbar({
             </SheetTrigger>
             <SheetContent side="top" className="w-full">
               <SheetHeader>
-                <SheetTitle className="text-left">
+                <SheetTitle className="text-start">
                   {dictionary.brand.name}
                 </SheetTitle>
               </SheetHeader>
@@ -144,14 +144,14 @@ export default function Navbar({
                 </Link>
                 <div className="space-y-2">
                   <Link
-                    href={`/${lang}#solutions-startups`}
+                    href={`/${lang}#solutions`}
                     className="text-muted-foreground hover:text-foreground block px-3 py-1 text-sm"
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {dictionary.pages.home.solutions.startups.title}
                   </Link>
                   <Link
-                    href={`/${lang}#solutions-small-business`}
+                    href={`/${lang}#solutions`}
                     className="text-muted-foreground hover:text-foreground block px-3 py-1 text-sm"
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -174,7 +174,15 @@ export default function Navbar({
                   {dictionary.pages.home.navigation.pricing}
                 </Link>
                 <Separator />
-                {!isAuthenticated && (
+                {isAuthenticated ? (
+                  <Link
+                    href={dashboardHref}
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-3 py-2 text-center text-sm font-medium transition-colors"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {dashboardLabel}
+                  </Link>
+                ) : (
                   <>
                     <Link
                       href={`/${lang}/login`}
@@ -234,7 +242,7 @@ export default function Navbar({
                     </div>
                     <NavigationMenuLink asChild>
                       <a
-                        href={`/${lang}#features`}
+                        href={`/${lang}#features-ai-insights`}
                         className="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none"
                       >
                         <div className="text-sm leading-none font-medium">
@@ -250,7 +258,7 @@ export default function Navbar({
                     </NavigationMenuLink>
                     <NavigationMenuLink asChild>
                       <a
-                        href={`/${lang}#features`}
+                        href={`/${lang}#features-realtime-analytics`}
                         className="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none"
                       >
                         <div className="text-sm leading-none font-medium">
@@ -334,7 +342,11 @@ export default function Navbar({
             {isAuthenticated ? (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button size="sm" className="h-9 px-4" asChild>
+                  <Button
+                    size="sm"
+                    className="hidden h-9 px-4 md:inline-flex"
+                    asChild
+                  >
                     <Link href={dashboardHref}>{dashboardLabel}</Link>
                   </Button>
                 </TooltipTrigger>
@@ -386,7 +398,7 @@ export default function Navbar({
             )}
             <Tooltip>
               <TooltipTrigger asChild>
-                <LocaleSwitcher />
+                <LocaleSwitcher label={dictionary.tooltips.changeLanguage} />
               </TooltipTrigger>
               <TooltipContent>
                 <p>{dictionary.tooltips.changeLanguage}</p>
@@ -394,7 +406,14 @@ export default function Navbar({
             </Tooltip>
             <Tooltip>
               <TooltipTrigger asChild>
-                <ModeToggle />
+                <ModeToggle
+                  labels={{
+                    light: dictionary.tooltips.themeLight,
+                    dark: dictionary.tooltips.themeDark,
+                    system: dictionary.tooltips.themeSystem,
+                    toggle: dictionary.tooltips.toggleTheme,
+                  }}
+                />
               </TooltipTrigger>
               <TooltipContent>
                 <p>{dictionary.tooltips.toggleTheme}</p>

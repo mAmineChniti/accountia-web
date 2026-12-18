@@ -48,7 +48,9 @@
       "deleteTitle": "حذف الحساب",
       "deleteDescription": "هل أنت متأكد أنك تريد حذف حسابك؟ لا يمكن التراجع عن هذا الإجراء.",
       "deleteConfirmButton": "حذف",
-      "deleteError": "فشل في حذف الحساب"
+      "deleteError": "فشل في حذف الحساب",
+      "selectDate": "اختر التاريخ",
+      "notSet": "غير محدد"
     },
     "forgotPassword": {
       "title": "نسيت كلمة المرور",
@@ -531,7 +533,18 @@
         "statusError": "تعذر التحقق من حالة Stripe.",
         "error": "خطأ",
         "onboardingUrlMissing": "لم يتم استلام رابط الإعداد. يرجى المحاولة مرة أخرى."
-      }
+      },
+      "descriptionPlaceholder": "وصف الفاتورة أو ملاحظات...",
+      "paymentTermsPlaceholder": "صافي 30، مستحق عند الاستلام، إلخ.",
+      "recipientNamePlaceholder": "الاسم أو اسم الشركة",
+      "recipientEmailPlaceholder": "name@example.com",
+      "selectProductPlaceholder": "اختر منتجاً",
+      "itemDescriptionPlaceholder": "وصف العنصر...",
+      "noBusinessesFound": "لم يتم العثور على شركات",
+      "noClientsFound": "لم يتم العثور على عملاء",
+      "pdfFormat": "PDF (.pdf)",
+      "subtotalLabel": "المجموع الفرعي:",
+      "backLabel": "رجوع"
     },
     "businessApplication": {
       "title": "التقدم للحصول على صلاحية الأعمال",
@@ -793,7 +806,8 @@
       "success": "تم إنشاء رابط البوابة بنجاح",
       "error": "فشل إنشاء الرابط",
       "requiredEmail": "بريد العميل الإلكتروني مطلوب",
-      "accessRestricted": "يمكن للمالكين والمديرين فقط إنشاء روابط البوابة."
+      "accessRestricted": "يمكن للمالكين والمديرين فقط إنشاء روابط البوابة.",
+      "copyLink": "نسخ رابط البوابة"
     },
     "clientPortal": {
       "title": "بوابة العميل",
@@ -976,7 +990,6 @@
       "dueColumn": "الاستحقاق",
       "retry": "إعادة المحاولة",
       "cancelling": "جارٍ الإلغاء...",
-
       "grossProfit": "الربح الإجمالي",
       "totalJournalEntries": "إجمالي القيود",
       "statusLabel": "الحالة",
@@ -1114,7 +1127,9 @@
         "days": "{days} أيام",
         "actionQueue": "قائمة الإجراءات",
         "prioritizedByAi": "مرتبة حسب الأولوية بواسطة الذكاء الاصطناعي"
-      }
+      },
+      "importFormatCsv": "CSV (.csv)",
+      "importFormatExcel": "Excel (.xls, .xlsx)"
     },
     "businessPurchaseOrders": {
       "title": "أوامر الشراء",
@@ -1162,7 +1177,9 @@
       "columnOrdered": "المطلوب",
       "columnAlreadyRcvd": "المستلم مسبقاً",
       "columnReceivingNow": "الاستلام الآن",
-      "saveReceipt": "حفظ الإيصال"
+      "saveReceipt": "حفظ الإيصال",
+      "noVendors": "لا يوجد موردين — أضف مورداً أولاً",
+      "selectVendor": "اختر مورداً…"
     },
     "businessVendors": {
       "title": "الموردين",
@@ -1193,7 +1210,12 @@
       "columnOrders": "الطلبات",
       "columnTotalSpend": "إجمالي الإنفاق",
       "columnStatus": "الحالة",
-      "delete": "حذف"
+      "delete": "حذف",
+      "createSuccess": "تم إنشاء المورد",
+      "createError": "فشل في إنشاء المورد",
+      "deleteSuccess": "تم حذف المورد",
+      "deleteError": "فشل في حذف المورد",
+      "nameRequired": "اسم المورد مطلوب"
     },
     "recurringInvoices": {
       "title": "الفواتير المتكررة",
@@ -1232,7 +1254,15 @@
       "columnStatus": "الحالة",
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
-      "deleteSchedule": "حذف الجدولة"
+      "deleteSchedule": "حذف الجدولة",
+      "namePlaceholder": "مثال: اشتراك SaaS شهري",
+      "maxInvoicesPlaceholder": "مثال: 12",
+      "recipientNamePlaceholder": "الشركة / الشخص العميل",
+      "recipientEmailPlaceholder": "client@example.com",
+      "notesPlaceholder": "ملاحظات داخلية...",
+      "selectProductPlaceholder": "اختر منتجاً…",
+      "noProductsFound": "لم يتم العثور على منتجات — أضف المنتجات أولاً",
+      "selectedLabel": "المحدد:"
     },
     "businessExpenses": {
       "title": "المصروفات",
@@ -1349,6 +1379,43 @@
       "emptyState": "لا توجد فواتير في هذه الفئة.",
       "columnInvoice": "الفاتورة",
       "days": "{days} يوم"
+    },
+    "vatReport": {
+      "title": "تقارير الامتثال لضريبة القيمة المضافة",
+      "description": "أنشئ تقارير ضريبة القيمة المضافة للإقرار الضريبي. نسبة ضريبة القيمة المضافة القياسية في تونس: 19%",
+      "reportParameters": "معايير التقرير",
+      "period": "الفترة",
+      "monthly": "شهري",
+      "quarterly": "ربع سنوي",
+      "yearly": "سنوي",
+      "customRange": "نطاق مخصص",
+      "year": "السنة",
+      "month": "الشهر",
+      "quarter": "الربع",
+      "quarterShort": "ر{quarter}",
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
+      "generateReport": "إنشاء التقرير",
+      "failedToGenerate": "فشل في إنشاء التقرير",
+      "taxableRevenue": "الإيرادات الخاضعة للضريبة",
+      "outputVatCollected": "ضريبة القيمة المضافة المحصلة على المخرجات",
+      "inputVatPaid": "ضريبة القيمة المضافة المدفوعة على المدخلات",
+      "netVatPayable": "صافي ضريبة القيمة المضافة المستحقة",
+      "exportCsv": "تصدير CSV",
+      "exportPdf": "تصدير PDF",
+      "vatBreakdownCount": "تفصيل ضريبة القيمة المضافة — {count} فواتير",
+      "noInvoices": "لا توجد فواتير لهذه الفترة",
+      "columnInvoice": "رقم الفاتورة",
+      "columnDate": "التاريخ",
+      "columnClient": "العميل",
+      "columnNet": "المبلغ الصافي",
+      "columnVat": "ضريبة القيمة المضافة (19%)",
+      "columnGross": "الإجمالي",
+      "columnStatus": "الحالة",
+      "total": "الإجمالي",
+      "pdfReportTitle": "تقرير الامتثال لضريبة القيمة المضافة",
+      "pdfGenerated": "تم الإنشاء",
+      "pdfSummary": "الملخص"
     }
   },
   "errorMessages": {
@@ -1425,7 +1492,10 @@
     "logout": "تسجيل الخروج من حسابك",
     "perfectForNewBusinesses": "مثالي للشركات الجديدة",
     "mostPopularChoice": "الخيار الأكثر شعبية",
-    "advancedFeatures": "ميزات متقدمة للمؤسسات الكبيرة"
+    "advancedFeatures": "ميزات متقدمة للمؤسسات الكبيرة",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "النظام"
   },
   "brand": {
     "name": "Accountia",
@@ -1434,7 +1504,12 @@
   "a11y": {
     "mainNav": "التنقل الرئيسي",
     "toggleMenu": "تبديل القائمة",
-    "mobileNav": "التنقل المتنقل"
+    "mobileNav": "التنقل المتنقل",
+    "actions": "إجراءات",
+    "toggleBusinessDetails": "تبديل تفاصيل {name}",
+    "chatMessages": "رسائل المحادثة",
+    "clearSearch": "مسح البحث",
+    "copyLink": "نسخ الرابط"
   },
   "admin": {
     "title": "لوحة تحكم المدير",

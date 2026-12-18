@@ -332,13 +332,14 @@ export default function Login({
                               }
                               aria-describedby="password-error"
                               aria-invalid={!!form.formState.errors.password}
+                              className="pe-10"
                               {...field}
                             />
                             <Button
                               type="button"
                               variant="ghost"
                               size="icon"
-                              className="absolute top-1 right-1 h-8 w-8"
+                              className="absolute end-1 top-1 h-8 w-8"
                               onClick={() => setShowPassword((v) => !v)}
                               aria-label={
                                 showPassword

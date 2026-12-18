@@ -796,7 +796,7 @@ export default function BusinessStatistics({
                   <Progress value={collectionRate} className="h-2" />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
                   <div className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-900/20">
                     <p className="text-xs font-medium text-emerald-600">
                       {text.paid}
@@ -866,7 +866,7 @@ export default function BusinessStatistics({
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-lg bg-blue-50 p-3 dark:bg-blue-900/20">
                     <p className="text-xs font-medium text-blue-600">
                       {text.totalProducts}

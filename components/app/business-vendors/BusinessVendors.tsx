@@ -56,7 +56,7 @@ import {
 
 const CreateVendorSchema = z.object({
   businessId: z.string().min(1),
-  name: z.string().min(1, 'Vendor name is required'),
+  name: z.string().min(1),
   contactName: z.string().optional(),
   email: z.email().optional().or(z.literal('')),
   phone: z.string().optional(),
@@ -101,7 +101,9 @@ export function BusinessVendors({
   });
 
   const form = useForm<CreateVendorInput>({
-    resolver: zodResolver(CreateVendorSchema),
+    resolver: zodResolver(
+      CreateVendorSchema.extend({ name: z.string().min(1, d.nameRequired) })
+    ),
     defaultValues: { businessId, name: '', paymentTermsDays: 30 },
   });
 
@@ -109,27 +111,25 @@ export function BusinessVendors({
     mutationFn: (d: CreateVendorInput) =>
       VendorsService.createVendor(d as Record<string, unknown>),
     onSuccess: () => {
-      toast.success('Vendor created');
+      toast.success(d.createSuccess);
       queryClient.invalidateQueries({
         queryKey: ['business-vendors', businessId],
       });
       setCreateOpen(false);
       form.reset({ businessId, name: '', paymentTermsDays: 30 });
     },
-    onError: (err: Error) =>
-      toast.error(err.message || 'Failed to create vendor'),
+    onError: (err: Error) => toast.error(err.message || d.createError),
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => VendorsService.deleteVendor(id, businessId),
     onSuccess: () => {
-      toast.success('Vendor deleted');
+      toast.success(d.deleteSuccess);
       queryClient.invalidateQueries({
         queryKey: ['business-vendors', businessId],
       });
     },
-    onError: (err: Error) =>
-      toast.error(err.message || 'Failed to delete vendor'),
+    onError: (err: Error) => toast.error(err.message || d.deleteError),
   });
 
   const vendors = (data as VendorListResponse)?.vendors ?? [];
@@ -138,7 +138,7 @@ export function BusinessVendors({
 
   if (error) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10">
+      <div className="w-full space-y-6 px-4 py-10 sm:px-6 lg:px-8">
         <div className="bg-destructive/10 text-destructive flex items-center gap-3 rounded-lg p-4">
           <AlertCircle className="h-5 w-5" />
           <span>{d.failedToLoad}</span>
@@ -198,7 +198,7 @@ export function BusinessVendors({
                     </FormItem>
                   )}
                 />
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FormField
                     control={form.control}
                     name="email"
@@ -226,7 +226,7 @@ export function BusinessVendors({
                     )}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FormField
                     control={form.control}
                     name="address"
@@ -317,10 +317,10 @@ export function BusinessVendors({
       </div>
 
       <div className="relative max-w-sm">
-        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+        <Search className="text-muted-foreground absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2" />
         <Input
           placeholder={d.searchPlaceholder}
-          className="pl-9"
+          className="ps-9"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);
@@ -413,9 +413,11 @@ export function BusinessVendors({
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button
+                              type="button"
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 opacity-0 group-hover:opacity-100 focus:opacity-100 focus-visible:opacity-100"
+                              className="h-8 w-8 opacity-100 transition-opacity group-focus-within:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                              aria-label={dictionary.a11y.actions}
                             >
                               <MoreVertical className="h-4 w-4" />
                             </Button>

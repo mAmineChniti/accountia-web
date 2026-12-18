@@ -323,6 +323,7 @@ export default function UserSidebar({
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     asChild
+                    isActive={pathname === item.href}
                     tooltip={item.tooltip}
                     className={cn(
                       'hover:bg-accent hover:text-accent-foreground transition-all'
@@ -348,6 +349,7 @@ export default function UserSidebar({
                   <SidebarMenuItem key={item.id}>
                     <SidebarMenuButton
                       asChild
+                      isActive={pathname === item.href}
                       tooltip={item.tooltip}
                       className={cn(
                         'hover:bg-accent hover:text-accent-foreground transition-all'
@@ -364,7 +366,7 @@ export default function UserSidebar({
             </SidebarGroup>
 
             {/* Businesses List */}
-            {businesses.length > 0 && (
+            {(isLoadingBusinesses || businesses.length > 0) && (
               <SidebarGroup>
                 <SidebarGroupLabel>
                   {isLoadingBusinesses
@@ -436,10 +438,13 @@ export default function UserSidebar({
                             type="button"
                             onClick={() => toggleBusinessExpanded(business.id)}
                             className={cn(
-                              'ml-auto h-4 w-4 transition-transform',
+                              'focus-visible:ring-ring ms-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform focus-visible:ring-2 focus-visible:outline-none',
                               isExpanded && 'rotate-180'
                             )}
-                            aria-label={`Toggle ${business.name} details`}
+                            aria-label={dictionary.a11y.toggleBusinessDetails.replace(
+                              '{name}',
+                              business.name
+                            )}
                             aria-expanded={isExpanded}
                           >
                             <ChevronDown className="h-4 w-4" />
@@ -509,7 +514,7 @@ export default function UserSidebar({
         <div className="flex items-center justify-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <LocaleSwitcher />
+              <LocaleSwitcher label={dictionary.tooltips.changeLanguage} />
             </TooltipTrigger>
             <TooltipContent side={tooltipSide}>
               <p>{dictionary.tooltips.changeLanguage}</p>
@@ -525,7 +530,14 @@ export default function UserSidebar({
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <ModeToggle />
+              <ModeToggle
+                labels={{
+                  light: dictionary.tooltips.themeLight,
+                  dark: dictionary.tooltips.themeDark,
+                  system: dictionary.tooltips.themeSystem,
+                  toggle: dictionary.tooltips.toggleTheme,
+                }}
+              />
             </TooltipTrigger>
             <TooltipContent side={tooltipSide}>
               <p>{dictionary.tooltips.toggleTheme}</p>

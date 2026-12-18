@@ -411,9 +411,10 @@ export function Business({
             <div className="space-y-2">
               {clients.map((client) => (
                 <button
+                  type="button"
                   key={client.id}
                   onClick={() => setSelectedClient(client)}
-                  className="border-border hover:bg-accent hover:text-accent-foreground focus:ring-ring w-full rounded-lg border p-3 text-left transition-colors focus:ring-2 focus:outline-none"
+                  className="border-border hover:bg-accent hover:text-accent-foreground focus:ring-ring w-full rounded-lg border p-3 text-start transition-colors focus:ring-2 focus:outline-none"
                 >
                   <div className="flex items-center justify-between">
                     <div>

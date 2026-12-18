@@ -44,9 +44,7 @@ export default async function NotFound() {
           size="lg"
           className="cursor-pointer px-8 py-2 text-base font-semibold"
         >
-          <Link href={`/${lang}`} aria-label="Go back to home page">
-            {dictionary.common.goHome}
-          </Link>
+          <Link href={`/${lang}`}>{dictionary.common.goHome}</Link>
         </Button>
       </Card>
     </div>

@@ -91,14 +91,18 @@ export function Notifications({
         >
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white">
+            <span className="absolute -end-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs font-medium text-white">
               {unreadCount > 9 ? '9+' : unreadCount}
             </span>
           )}
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent side="bottom" align="end" className="w-96 p-0 shadow-lg">
+      <PopoverContent
+        side="bottom"
+        align="end"
+        className="w-96 max-w-[calc(100vw-2rem)] p-0 shadow-lg"
+      >
         <div className="flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between border-b px-4 py-3">
@@ -123,7 +127,7 @@ export function Notifications({
                 ) : (
                   <Check className="h-3 w-3" />
                 )}
-                <span className="ml-1">{t.markAllAsRead}</span>
+                <span className="ms-1">{t.markAllAsRead}</span>
               </Button>
             )}
           </div>
@@ -145,6 +149,7 @@ export function Notifications({
                 {notifications.map((notification, index) => (
                   <div key={notification.id}>
                     <button
+                      type="button"
                       onClick={() => {
                         if (!notification.isRead) {
                           markAsRead(notification.id);
@@ -152,7 +157,7 @@ export function Notifications({
                       }}
                       disabled={isMarkingAsRead}
                       className={cn(
-                        'hover:bg-accent w-full px-4 py-3 text-left transition-colors',
+                        'hover:bg-accent w-full px-4 py-3 text-start transition-colors',
                         !notification.isRead && 'bg-blue-50 dark:bg-blue-950/20'
                       )}
                     >

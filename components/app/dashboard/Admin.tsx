@@ -400,16 +400,16 @@ export default function Admin({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={dictionary.admin.searchPlaceholder}
-                  className="flex-1 pr-10"
+                  className="flex-1 pe-10"
                 />
                 {search && (
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="absolute top-0 right-0 h-full px-3 py-2 hover:bg-transparent"
+                    className="absolute end-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                     onClick={() => setSearch('')}
-                    aria-label="Clear search"
+                    aria-label={dictionary.a11y.clearSearch}
                   >
                     <X className="h-4 w-4" />
                   </Button>

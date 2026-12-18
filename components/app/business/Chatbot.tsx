@@ -98,7 +98,7 @@ function FormattedContent({ content }: { content: string }) {
         if (line.trim().startsWith('* ') || line.trim().startsWith('- ')) {
           const text = line.trim().replace(/^[ *-]\s+/, '');
           return (
-            <div key={i} className="flex gap-2 pl-1">
+            <div key={i} className="flex gap-2 ps-1">
               <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-current opacity-60" />
               <span>{renderTextWithBold(text)}</span>
             </div>
@@ -396,7 +396,7 @@ export function Chatbot({
       <Button
         onClick={() => setIsOpen((prev) => !prev)}
         className={cn(
-          'fixed right-6 bottom-6 z-40 h-16 w-16 rounded-full p-0! shadow-lg transition-all duration-300',
+          'fixed end-6 bottom-6 z-40 h-16 w-16 rounded-full p-0! shadow-lg transition-all duration-300',
           isOpen
             ? 'pointer-events-none scale-0 opacity-0'
             : 'scale-100 opacity-100 hover:scale-110 hover:shadow-xl'
@@ -411,7 +411,7 @@ export function Chatbot({
       <FocusLock disabled={!isOpen}>
         <Card
           className={cn(
-            'fixed right-6 bottom-6 z-40 flex h-[600px] max-h-[calc(100vh-3rem)] w-[380px] max-w-[calc(100vw-3rem)] origin-bottom-right flex-col p-0! transition-all duration-300',
+            'fixed end-6 bottom-6 z-40 flex h-[600px] max-h-[calc(100vh-3rem)] w-[380px] max-w-[calc(100vw-3rem)] origin-bottom-right flex-col p-0! transition-all duration-300',
             isOpen
               ? 'scale-100 opacity-100 shadow-2xl'
               : 'pointer-events-none scale-75 opacity-0 shadow-none'
@@ -477,7 +477,7 @@ export function Chatbot({
             className="flex-1 overflow-hidden p-0"
             role="log"
             aria-live="polite"
-            aria-label="Chat messages"
+            aria-label={dictionary.a11y.chatMessages}
           >
             <ScrollArea className="h-full p-4">
               <div className="space-y-4">
@@ -590,14 +590,14 @@ export function Chatbot({
                         : t.connecting
                   }
                   disabled={isStreaming || !isConnected}
-                  className="focus-visible:ring-primary h-11 rounded-xl pr-12 text-sm shadow-xs transition-shadow"
+                  className="focus-visible:ring-primary h-11 rounded-xl pe-12 text-sm shadow-xs transition-shadow"
                   aria-label={t.messagePlaceholder}
                 />
                 <Button
                   onClick={handleSendMessage}
                   disabled={!inputValue.trim() || isStreaming || !isConnected}
                   size="icon"
-                  className="bg-primary hover:bg-primary/90 absolute top-1 right-1 h-9 w-9 rounded-lg shadow-sm transition-transform hover:scale-105 active:scale-95"
+                  className="bg-primary hover:bg-primary/90 absolute end-1 top-1 h-9 w-9 rounded-lg shadow-sm transition-transform hover:scale-105 active:scale-95"
                   aria-label={t.sendMessage}
                 >
                   {isStreaming ? (

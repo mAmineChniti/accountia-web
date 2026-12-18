@@ -133,9 +133,11 @@ export function CommentsSidebar({
                   {comment.authorId === currentUserId && !comment.isDeleted && (
                     <>
                       <Button
+                        type="button"
                         variant="ghost"
                         size="icon"
                         className="h-6 w-6"
+                        aria-label={dictionary.common.edit}
                         onClick={() => {
                           setEditingId(comment.id);
                           setEditBody(comment.body);
@@ -144,9 +146,11 @@ export function CommentsSidebar({
                         <Pencil className="h-3 w-3" />
                       </Button>
                       <Button
+                        type="button"
                         variant="ghost"
                         size="icon"
                         className="text-destructive h-6 w-6"
+                        aria-label={dictionary.common.delete}
                         onClick={() => deleteMutation.mutate(comment.id)}
                       >
                         <Trash2 className="h-3 w-3" />

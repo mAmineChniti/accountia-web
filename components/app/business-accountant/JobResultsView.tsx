@@ -339,7 +339,7 @@ export function JobResultsView({
                         {report.data &&
                           (report.data.revenue !== undefined ||
                             report.data.gross_profit !== undefined) && (
-                            <div className="grid grid-cols-2 gap-2 text-sm">
+                            <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                               {report.data.revenue !== undefined && (
                                 <div>
                                   <span className="text-muted-foreground">

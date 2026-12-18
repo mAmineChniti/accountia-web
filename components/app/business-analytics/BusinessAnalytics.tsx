@@ -72,7 +72,7 @@ export function BusinessAnalytics({
 
   if (error) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-10">
+      <div className="w-full space-y-6 px-4 py-10 sm:px-6 lg:px-8">
         <div className="bg-destructive/10 text-destructive flex items-center gap-3 rounded-lg p-4">
           <AlertCircle className="h-5 w-5" />
           <span>{t.failedLoad}</span>

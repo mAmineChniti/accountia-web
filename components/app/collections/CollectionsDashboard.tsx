@@ -21,6 +21,7 @@ import type {
   RiskLevel,
   GenerateReminderResponse,
 } from '@/types/services';
+import { type Locale } from '@/i18n-config';
 import { type Dictionary } from '@/get-dictionary';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -43,10 +44,12 @@ import {
 } from '@/components/ui/table';
 
 const RISK_COLORS: Record<RiskLevel, string> = {
-  LOW: 'bg-green-100 text-green-800 border-green-200',
-  MEDIUM: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-  HIGH: 'bg-orange-100 text-orange-800 border-orange-200',
-  CRITICAL: 'bg-red-100 text-red-800 border-red-200',
+  LOW: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800',
+  MEDIUM:
+    'bg-yellow-100 text-yellow-800 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-800',
+  HIGH: 'bg-orange-100 text-orange-800 border-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:border-orange-800',
+  CRITICAL:
+    'bg-red-100 text-red-800 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800',
 };
 
 const RISK_BAR_COLORS: Record<RiskLevel, string> = {
@@ -73,13 +76,13 @@ const getRiskLabels = (d: Dictionary['pages']['collections']) => ({
 function RiskBar({ score, level }: { score: number; level: RiskLevel }) {
   return (
     <div className="flex items-center gap-2">
-      <div className="h-2 w-24 rounded-full bg-gray-200">
+      <div className="h-2 w-24 rounded-full bg-gray-200 dark:bg-gray-700">
         <div
           className={`h-2 rounded-full transition-all ${RISK_BAR_COLORS[level]}`}
           style={{ width: `${score}%` }}
         />
       </div>
-      <span className="w-7 text-right text-xs font-medium tabular-nums">
+      <span className="w-7 text-end text-xs font-medium tabular-nums">
         {score}
       </span>
     </div>
@@ -169,7 +172,7 @@ function ReminderDialog({
         )}
 
         {error && (
-          <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400">
             {error instanceof Error ? error.message : dictionary.dialogError}
           </div>
         )}
@@ -179,7 +182,7 @@ function ReminderDialog({
             <div className="flex items-center gap-2">
               <Badge className={RISK_COLORS[data.riskLevel]}>
                 {RISK_ICONS[data.riskLevel]}
-                <span className="ml-1">
+                <span className="ms-1">
                   {dictionary.riskLabel.replace(
                     '{level}',
                     RISK_LABELS[data.riskLevel]
@@ -218,7 +221,7 @@ function ReminderDialog({
             </div>
 
             {data.recommendedAction && (
-              <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800">
+              <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-800 dark:border-blue-800 dark:bg-blue-950/30 dark:text-blue-300">
                 <strong>{dictionary.recommendedAction}:</strong>{' '}
                 {data.recommendedAction}
               </div>
@@ -241,9 +244,11 @@ function ReminderDialog({
 export function CollectionsDashboard({
   businessId,
   dictionary,
+  lang,
 }: {
   businessId: string;
   dictionary: Dictionary;
+  lang: Locale;
 }) {
   const d = dictionary.pages.collections;
   const RISK_LABELS = getRiskLabels(d);
@@ -266,7 +271,7 @@ export function CollectionsDashboard({
 
   if (isLoading) {
     return (
-      <div className="space-y-4 p-6">
+      <div className="w-full space-y-4 px-4 py-10 sm:px-6 lg:px-8">
         <Skeleton className="h-8 w-64" />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {Array.from({ length: 4 }).map((_, i) => (
@@ -280,7 +285,7 @@ export function CollectionsDashboard({
 
   if (error || !data) {
     return (
-      <div className="flex flex-col items-center gap-4 py-16 text-center">
+      <div className="flex flex-col items-center gap-4 px-4 py-16 text-center">
         <AlertTriangle className="h-10 w-10 text-red-400" />
         <p className="text-muted-foreground">
           {error instanceof Error ? error.message : d.errorLoading}
@@ -300,11 +305,11 @@ export function CollectionsDashboard({
   const criticalAmount = data.amountByRisk.CRITICAL + data.amountByRisk.HIGH;
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="w-full space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold">{d.title}</h1>
-          <p className="text-muted-foreground text-sm">{d.description}</p>
+          <h1 className="text-3xl font-bold tracking-tight">{d.title}</h1>
+          <p className="text-muted-foreground">{d.description}</p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void refetch()}>
           {d.refresh}
@@ -320,20 +325,20 @@ export function CollectionsDashboard({
         />
         <StatCard
           title={d.statTotalOverdue}
-          value={`${data.totalOutstandingAmount.toLocaleString('fr-FR')} ${data.currency}`}
+          value={`${data.totalOutstandingAmount.toLocaleString(lang)} ${data.currency}`}
           sub={d.statInvoices}
           icon={<AlertCircle className="text-muted-foreground h-5 w-5" />}
         />
         <StatCard
           title={d.statHighRiskCount}
           value={data.riskBreakdown.HIGH + data.riskBreakdown.CRITICAL}
-          sub={`${criticalAmount.toLocaleString('fr-FR')} ${data.currency}`}
+          sub={`${criticalAmount.toLocaleString(lang)} ${data.currency}`}
           icon={<AlertTriangle className="h-5 w-5 text-orange-500" />}
         />
         <StatCard
           title={d.statLowRiskCount}
           value={data.riskBreakdown.LOW}
-          sub={`${data.amountByRisk.LOW.toLocaleString('fr-FR')} ${data.currency}`}
+          sub={`${data.amountByRisk.LOW.toLocaleString(lang)} ${data.currency}`}
           icon={<CheckCircle className="h-5 w-5 text-green-500" />}
         />
       </div>
@@ -367,6 +372,7 @@ export function CollectionsDashboard({
             {(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'] as RiskLevel[]).map(
               (level) => (
                 <button
+                  type="button"
                   key={level}
                   className={`flex items-center gap-1.5 text-sm transition-opacity ${filterLevel !== 'ALL' && filterLevel !== level ? 'opacity-40' : ''}`}
                   onClick={() =>
@@ -393,7 +399,7 @@ export function CollectionsDashboard({
             <CardTitle className="text-base">
               {d.chartTitle}
               {filterLevel !== 'ALL' && (
-                <Badge className={`ml-2 ${RISK_COLORS[filterLevel]}`}>
+                <Badge className={`ms-2 ${RISK_COLORS[filterLevel]}`}>
                   {RISK_LABELS[filterLevel]}
                 </Badge>
               )}
@@ -419,9 +425,7 @@ export function CollectionsDashboard({
                   <TableHead>{d.columnOverdue}</TableHead>
                   <TableHead>{d.columnScore}</TableHead>
                   <TableHead>{d.columnLevel}</TableHead>
-                  <TableHead className="text-right">
-                    {d.columnActions}
-                  </TableHead>
+                  <TableHead className="text-end">{d.columnActions}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -444,7 +448,7 @@ export function CollectionsDashboard({
                         {score.recipientLabel}
                       </TableCell>
                       <TableCell className="text-sm tabular-nums">
-                        {score.outstandingAmount.toLocaleString('fr-FR')}{' '}
+                        {score.outstandingAmount.toLocaleString(lang)}{' '}
                         <span className="text-muted-foreground">
                           {score.currency}
                         </span>
@@ -477,7 +481,7 @@ export function CollectionsDashboard({
                           {RISK_LABELS[score.riskLevel]}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-end">
                         <div className="flex items-center justify-end gap-1">
                           <Button
                             size="sm"
@@ -513,7 +517,7 @@ export function CollectionsDashboard({
                               </p>
                               <p className="font-medium">
                                 {new Date(score.dueDate).toLocaleDateString(
-                                  'fr-FR'
+                                  lang
                                 )}
                               </p>
                             </div>

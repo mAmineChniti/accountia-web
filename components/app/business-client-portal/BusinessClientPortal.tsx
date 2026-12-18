@@ -183,10 +183,12 @@ export function BusinessClientPortal({
                     {fullPortalUrl}
                   </span>
                   <Button
+                    type="button"
                     variant="ghost"
                     size="icon"
                     className="h-7 w-7 shrink-0"
                     onClick={handleCopy}
+                    aria-label={t.copyLink}
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5 text-green-600" />
