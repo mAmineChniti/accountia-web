@@ -46,6 +46,7 @@ import { type Dictionary } from '@/get-dictionary';
 import { AuthService, ApiError } from '@/lib/requests';
 import { RegisterSchema, type RegisterInput } from '@/types/services';
 import { CalendarIcon, Eye, EyeOff } from 'lucide-react';
+import StackIcon from 'tech-stack-icons';
 import { cn } from '@/lib/utils';
 import {
   formatDateLong,
@@ -592,6 +593,7 @@ export default function Register({
                 className="w-full"
                 onClick={handleGoogleRegister}
               >
+                <StackIcon name="google" className="size-4" />
                 {dictionary.pages.register.continueWithGoogle}
               </Button>
             </form>

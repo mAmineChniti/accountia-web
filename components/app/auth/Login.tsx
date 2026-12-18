@@ -11,6 +11,7 @@ import {
   InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
+import StackIcon from 'tech-stack-icons';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -394,6 +395,7 @@ export default function Login({
                   className="w-full"
                   onClick={handleGoogleLogin}
                 >
+                  <StackIcon name="google" className="size-4" />
                   {dictionary.pages.login.continueWithGoogle}
                 </Button>
               </Form>
