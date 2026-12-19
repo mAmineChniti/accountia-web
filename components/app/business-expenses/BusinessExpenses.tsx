@@ -33,8 +33,10 @@ import type {
   ExpenseListResponse,
   ExpenseSummaryResponse,
 } from '@/types/services';
+import { cn } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -321,7 +323,7 @@ export function BusinessExpenses({
                 <p className="text-muted-foreground text-sm">
                   {d.aiScannerDescription}
                 </p>
-                <input
+                <Input
                   ref={fileInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/webp,application/pdf"
@@ -331,11 +333,12 @@ export function BusinessExpenses({
                     if (file) scanMutation.mutate(file);
                   }}
                 />
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={scanMutation.isPending}
-                  className="border-muted-foreground/30 hover:border-primary/50 hover:bg-muted/50 flex w-full cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed p-8 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  className="border-muted-foreground/30 hover:border-primary/50 hover:bg-muted/50 h-auto w-full cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed p-8 whitespace-normal transition-colors disabled:cursor-not-allowed"
                 >
                   {scanMutation.isPending ? (
                     <>
@@ -356,20 +359,20 @@ export function BusinessExpenses({
                       </span>
                     </>
                   )}
-                </button>
+                </Button>
                 {scanResult && (
                   <div className="bg-muted/50 rounded-lg p-3 text-xs">
                     <span className="font-medium">{d.lastScan}:</span>{' '}
                     {scanResult.vendor || d.unknownVendor} · {scanResult.amount}{' '}
                     {scanResult.currency} ·{' '}
                     <span
-                      className={
+                      className={cn(
                         scanResult.confidence === 'high'
                           ? 'text-green-600'
                           : scanResult.confidence === 'medium'
                             ? 'text-yellow-600'
                             : 'text-red-600'
-                      }
+                      )}
                     >
                       {scanResult.confidence} {d.confidence}
                     </span>
@@ -696,12 +699,12 @@ export function BusinessExpenses({
                           {expense.submittedByName}
                         </TableCell>
                         <TableCell>
-                          <span
-                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[expense.status] ?? ''}`}
+                          <Badge
+                            className={cn(STATUS_COLORS[expense.status] ?? '')}
                           >
                             {expense.status.charAt(0).toUpperCase() +
                               expense.status.slice(1)}
-                          </span>
+                          </Badge>
                         </TableCell>
                         <TableCell>
                           {(expense.status === 'draft' ||

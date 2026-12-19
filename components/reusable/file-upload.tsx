@@ -183,7 +183,7 @@ function FileUpload(
 
   if (selectedFile) {
     return (
-      <div ref={ref} className={className}>
+      <div ref={ref} className={cn(className)}>
         <Card className="bg-muted/30 border-2 border-dashed">
           <CardContent className="py-6">
             <div className="flex items-center gap-4">

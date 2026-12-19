@@ -10,7 +10,18 @@ import { type Dictionary } from '@/get-dictionary';
 import { publicClient, API_CONFIG } from '@/lib/requests';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 
 interface PortalInvoice {
   id: string;
@@ -251,11 +262,13 @@ export function ClientPortal({
                       </div>
                       <div>
                         <p className="text-muted-foreground">{t.status}</p>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[invoiceDetail.status] ?? ''}`}
+                        <Badge
+                          className={cn(
+                            STATUS_COLORS[invoiceDetail.status] ?? ''
+                          )}
                         >
                           {invoiceDetail.status}
-                        </span>
+                        </Badge>
                       </div>
                       <div>
                         <p className="text-muted-foreground">{t.issueDate}</p>
@@ -272,24 +285,24 @@ export function ClientPortal({
                         </p>
                       </div>
                     </div>
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="border-b">
-                          <th className="pb-2 text-left font-semibold">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="text-start font-semibold">
                             {t.item}
-                          </th>
-                          <th className="pb-2 text-right font-semibold">
+                          </TableHead>
+                          <TableHead className="text-end font-semibold">
                             {t.qty}
-                          </th>
-                          <th className="pb-2 text-right font-semibold">
+                          </TableHead>
+                          <TableHead className="text-end font-semibold">
                             {t.price}
-                          </th>
-                          <th className="pb-2 text-right font-semibold">
+                          </TableHead>
+                          <TableHead className="text-end font-semibold">
                             {t.amount}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
                         {(
                           invoiceDetail as unknown as {
                             lineItems: Array<{
@@ -300,30 +313,32 @@ export function ClientPortal({
                             }>;
                           }
                         ).lineItems.map((item, i) => (
-                          <tr key={i} className="border-b">
-                            <td className="py-2">{item.productName}</td>
-                            <td className="py-2 text-right">{item.quantity}</td>
-                            <td className="py-2 text-right">
+                          <TableRow key={i}>
+                            <TableCell>{item.productName}</TableCell>
+                            <TableCell className="text-end">
+                              {item.quantity}
+                            </TableCell>
+                            <TableCell className="text-end">
                               {item.unitPrice.toLocaleString(undefined, {
                                 minimumFractionDigits: 2,
                               })}{' '}
                               {invoiceDetail.currency}
-                            </td>
-                            <td className="py-2 text-right font-medium">
+                            </TableCell>
+                            <TableCell className="text-end font-medium">
                               {item.amount.toLocaleString(undefined, {
                                 minimumFractionDigits: 2,
                               })}{' '}
                               {invoiceDetail.currency}
-                            </td>
-                          </tr>
+                            </TableCell>
+                          </TableRow>
                         ))}
-                      </tbody>
-                      <tfoot>
-                        <tr>
-                          <td colSpan={3} className="pt-3 font-bold">
+                      </TableBody>
+                      <TableFooter>
+                        <TableRow>
+                          <TableCell colSpan={3} className="font-bold">
                             {t.total}
-                          </td>
-                          <td className="pt-3 text-right text-lg font-bold">
+                          </TableCell>
+                          <TableCell className="text-end text-lg font-bold">
                             {invoiceDetail.totalAmount.toLocaleString(
                               undefined,
                               {
@@ -331,10 +346,10 @@ export function ClientPortal({
                               }
                             )}{' '}
                             {invoiceDetail.currency}
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
+                          </TableCell>
+                        </TableRow>
+                      </TableFooter>
+                    </Table>
                   </CardContent>
                 </Card>
               )
@@ -395,11 +410,11 @@ export function ClientPortal({
                           <span className="font-mono font-medium">
                             {inv.invoiceNumber}
                           </span>
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[inv.status] ?? ''}`}
+                          <Badge
+                            className={cn(STATUS_COLORS[inv.status] ?? '')}
                           >
                             {inv.status}
-                          </span>
+                          </Badge>
                         </div>
                         <p className="text-muted-foreground text-sm">
                           {inv.issuerBusinessName} · {t.issued}{' '}

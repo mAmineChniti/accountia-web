@@ -434,11 +434,13 @@ export default function UserSidebar({
                               <span className="truncate">{business.name}</span>
                             </Link>
                           </SidebarMenuButton>
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
+                            size="icon-xs"
                             onClick={() => toggleBusinessExpanded(business.id)}
                             className={cn(
-                              'focus-visible:ring-ring ms-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-transform focus-visible:ring-2 focus-visible:outline-none',
+                              'focus-visible:ring-ring ms-auto h-7 w-7 shrink-0 transition-transform',
                               isExpanded && 'rotate-180'
                             )}
                             aria-label={dictionary.a11y.toggleBusinessDetails.replace(
@@ -448,7 +450,7 @@ export default function UserSidebar({
                             aria-expanded={isExpanded}
                           >
                             <ChevronDown className="h-4 w-4" />
-                          </button>
+                          </Button>
                         </div>
                         {isExpanded && (
                           <SidebarMenuSub>

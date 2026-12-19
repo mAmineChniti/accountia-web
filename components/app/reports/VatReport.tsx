@@ -22,6 +22,17 @@ import {
 } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Badge } from '@/components/ui/badge';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 
 type Period = 'monthly' | 'quarterly' | 'yearly' | 'custom';
 
@@ -357,7 +368,7 @@ export function VatReport({
               >
                 <CardContent className="p-4">
                   <p className="text-muted-foreground text-sm">{item.label}</p>
-                  <p className={`mt-1 text-xl font-bold ${item.color}`}>
+                  <p className={cn('mt-1 text-xl font-bold', item.color)}>
                     {item.value.toLocaleString(lang, {
                       minimumFractionDigits: 2,
                     })}{' '}
@@ -395,102 +406,97 @@ export function VatReport({
                   <p className="text-muted-foreground mt-2">{t.noInvoices}</p>
                 </div>
               ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b text-start">
-                        <th className="pb-2 text-start font-semibold">
-                          {t.columnInvoice}
-                        </th>
-                        <th className="pb-2 text-start font-semibold">
-                          {t.columnDate}
-                        </th>
-                        <th className="pb-2 text-start font-semibold">
-                          {t.columnClient}
-                        </th>
-                        <th className="pb-2 text-end font-semibold">
-                          {t.columnNet}
-                        </th>
-                        <th className="pb-2 text-end font-semibold">
-                          {t.columnVat}
-                        </th>
-                        <th className="pb-2 text-end font-semibold">
-                          {t.columnGross}
-                        </th>
-                        <th className="pb-2 text-start font-semibold">
-                          {t.columnStatus}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {report.invoices.map((inv) => (
-                        <tr
-                          key={inv.invoiceId}
-                          className="hover:bg-muted/50 border-b"
-                        >
-                          <td className="py-2 font-mono text-xs">
-                            {inv.invoiceNumber}
-                          </td>
-                          <td className="py-2">
-                            {new Date(inv.issuedDate).toLocaleDateString(lang)}
-                          </td>
-                          <td className="py-2">{inv.recipientName}</td>
-                          <td className="py-2 text-end">
-                            {inv.totalNet.toLocaleString(lang, {
-                              minimumFractionDigits: 2,
-                            })}{' '}
-                            TND
-                          </td>
-                          <td className="py-2 text-end text-orange-600">
-                            {inv.totalVat.toLocaleString(lang, {
-                              minimumFractionDigits: 2,
-                            })}{' '}
-                            TND
-                          </td>
-                          <td className="py-2 text-end font-medium">
-                            {inv.totalGross.toLocaleString(lang, {
-                              minimumFractionDigits: 2,
-                            })}{' '}
-                            TND
-                          </td>
-                          <td className="py-2">
-                            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-700 capitalize dark:bg-green-900/30 dark:text-green-400">
-                              {inv.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr className="border-t-2 font-bold">
-                        <td colSpan={3} className="pt-2">
-                          {t.total}
-                        </td>
-                        <td className="pt-2 text-end">
-                          {report.totalTaxableRevenue.toLocaleString(lang, {
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="text-start font-semibold">
+                        {t.columnInvoice}
+                      </TableHead>
+                      <TableHead className="text-start font-semibold">
+                        {t.columnDate}
+                      </TableHead>
+                      <TableHead className="text-start font-semibold">
+                        {t.columnClient}
+                      </TableHead>
+                      <TableHead className="text-end font-semibold">
+                        {t.columnNet}
+                      </TableHead>
+                      <TableHead className="text-end font-semibold">
+                        {t.columnVat}
+                      </TableHead>
+                      <TableHead className="text-end font-semibold">
+                        {t.columnGross}
+                      </TableHead>
+                      <TableHead className="text-start font-semibold">
+                        {t.columnStatus}
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {report.invoices.map((inv) => (
+                      <TableRow key={inv.invoiceId}>
+                        <TableCell className="font-mono text-xs">
+                          {inv.invoiceNumber}
+                        </TableCell>
+                        <TableCell>
+                          {new Date(inv.issuedDate).toLocaleDateString(lang)}
+                        </TableCell>
+                        <TableCell>{inv.recipientName}</TableCell>
+                        <TableCell className="text-end">
+                          {inv.totalNet.toLocaleString(lang, {
                             minimumFractionDigits: 2,
                           })}{' '}
                           TND
-                        </td>
-                        <td className="pt-2 text-end text-orange-600">
-                          {report.totalOutputVat.toLocaleString(lang, {
+                        </TableCell>
+                        <TableCell className="text-end text-orange-600">
+                          {inv.totalVat.toLocaleString(lang, {
                             minimumFractionDigits: 2,
                           })}{' '}
                           TND
-                        </td>
-                        <td className="pt-2 text-end">
-                          {(
-                            report.totalTaxableRevenue + report.totalOutputVat
-                          ).toLocaleString(lang, {
+                        </TableCell>
+                        <TableCell className="text-end font-medium">
+                          {inv.totalGross.toLocaleString(lang, {
                             minimumFractionDigits: 2,
                           })}{' '}
                           TND
-                        </td>
-                        <td />
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
+                        </TableCell>
+                        <TableCell>
+                          <Badge className="bg-green-100 text-green-700 capitalize dark:bg-green-900/30 dark:text-green-400">
+                            {inv.status}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                  <TableFooter>
+                    <TableRow className="border-t-2 font-bold">
+                      <TableCell colSpan={3} className="font-bold">
+                        {t.total}
+                      </TableCell>
+                      <TableCell className="text-end">
+                        {report.totalTaxableRevenue.toLocaleString(lang, {
+                          minimumFractionDigits: 2,
+                        })}{' '}
+                        TND
+                      </TableCell>
+                      <TableCell className="text-end text-orange-600">
+                        {report.totalOutputVat.toLocaleString(lang, {
+                          minimumFractionDigits: 2,
+                        })}{' '}
+                        TND
+                      </TableCell>
+                      <TableCell className="text-end">
+                        {(
+                          report.totalTaxableRevenue + report.totalOutputVat
+                        ).toLocaleString(lang, {
+                          minimumFractionDigits: 2,
+                        })}{' '}
+                        TND
+                      </TableCell>
+                      <TableCell />
+                    </TableRow>
+                  </TableFooter>
+                </Table>
               )}
             </CardContent>
           </Card>

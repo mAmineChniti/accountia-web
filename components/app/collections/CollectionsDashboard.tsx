@@ -42,6 +42,7 @@ import {
   TableHead,
   TableCell,
 } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 
 const RISK_COLORS: Record<RiskLevel, string> = {
   LOW: 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-800',
@@ -78,7 +79,10 @@ function RiskBar({ score, level }: { score: number; level: RiskLevel }) {
     <div className="flex items-center gap-2">
       <div className="h-2 w-24 rounded-full bg-gray-200 dark:bg-gray-700">
         <div
-          className={`h-2 rounded-full transition-all ${RISK_BAR_COLORS[level]}`}
+          className={cn(
+            'h-2 rounded-full transition-all',
+            RISK_BAR_COLORS[level]
+          )}
           style={{ width: `${score}%` }}
         />
       </div>
@@ -180,7 +184,7 @@ function ReminderDialog({
         {data && (
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Badge className={RISK_COLORS[data.riskLevel]}>
+              <Badge className={cn(RISK_COLORS[data.riskLevel])}>
                 {RISK_ICONS[data.riskLevel]}
                 <span className="ms-1">
                   {dictionary.riskLabel.replace(
@@ -360,7 +364,7 @@ export function CollectionsDashboard({
                 return (
                   <div
                     key={level}
-                    className={`${RISK_BAR_COLORS[level]} transition-all`}
+                    className={cn(RISK_BAR_COLORS[level], 'transition-all')}
                     style={{ width: `${pct}%` }}
                     title={`${RISK_LABELS[level]}: ${count}`}
                   />
@@ -371,22 +375,32 @@ export function CollectionsDashboard({
           <div className="mt-3 flex flex-wrap gap-4">
             {(['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'] as RiskLevel[]).map(
               (level) => (
-                <button
+                <Button
                   type="button"
                   key={level}
-                  className={`flex items-center gap-1.5 text-sm transition-opacity ${filterLevel !== 'ALL' && filterLevel !== level ? 'opacity-40' : ''}`}
+                  variant="ghost"
+                  size="sm"
+                  className={cn(
+                    'h-auto gap-1.5 px-1 text-sm font-normal transition-opacity',
+                    filterLevel !== 'ALL' &&
+                      filterLevel !== level &&
+                      'opacity-40'
+                  )}
                   onClick={() =>
                     setFilterLevel(filterLevel === level ? 'ALL' : level)
                   }
                 >
                   <span
-                    className={`inline-block h-2.5 w-2.5 rounded-full ${RISK_BAR_COLORS[level]}`}
+                    className={cn(
+                      'inline-block h-2.5 w-2.5 rounded-full',
+                      RISK_BAR_COLORS[level]
+                    )}
                   />
                   <span className="font-medium">{RISK_LABELS[level]}</span>
                   <span className="text-muted-foreground">
                     ({data.riskBreakdown[level]})
                   </span>
-                </button>
+                </Button>
               )
             )}
           </div>
@@ -399,7 +413,7 @@ export function CollectionsDashboard({
             <CardTitle className="text-base">
               {d.chartTitle}
               {filterLevel !== 'ALL' && (
-                <Badge className={`ms-2 ${RISK_COLORS[filterLevel]}`}>
+                <Badge className={cn('ms-2', RISK_COLORS[filterLevel])}>
                   {RISK_LABELS[filterLevel]}
                 </Badge>
               )}
@@ -475,7 +489,7 @@ export function CollectionsDashboard({
                       </TableCell>
                       <TableCell>
                         <Badge
-                          className={`gap-1 ${RISK_COLORS[score.riskLevel]}`}
+                          className={cn('gap-1', RISK_COLORS[score.riskLevel])}
                         >
                           {RISK_ICONS[score.riskLevel]}
                           {RISK_LABELS[score.riskLevel]}

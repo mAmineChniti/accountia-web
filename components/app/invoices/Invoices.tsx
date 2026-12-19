@@ -803,7 +803,9 @@ export default function Invoices({
                           <TableCell>
                             <Badge
                               variant="secondary"
-                              className={STATUS_COLORS[invoice.invoiceStatus]}
+                              className={cn(
+                                STATUS_COLORS[invoice.invoiceStatus]
+                              )}
                             >
                               <span className="mr-1">
                                 {STATUS_ICONS[invoice.invoiceStatus]}
@@ -815,11 +817,10 @@ export default function Invoices({
                             </Badge>
                           </TableCell>
                           <TableCell
-                            className={
-                              isOverdue(invoice)
-                                ? 'text-destructive font-medium'
-                                : ''
-                            }
+                            className={cn(
+                              isOverdue(invoice) &&
+                                'text-destructive font-medium'
+                            )}
                           >
                             {formatDate(invoice.dueDate)}
                           </TableCell>
@@ -894,7 +895,9 @@ export default function Invoices({
                   <div className="flex items-center gap-2">
                     <Badge
                       variant="secondary"
-                      className={STATUS_COLORS[selectedInvoice.invoiceStatus]}
+                      className={cn(
+                        STATUS_COLORS[selectedInvoice.invoiceStatus]
+                      )}
                     >
                       <span className="mr-1">
                         {STATUS_ICONS[selectedInvoice.invoiceStatus]}
@@ -956,11 +959,10 @@ export default function Invoices({
                       {t.columnDueDate}
                     </div>
                     <div
-                      className={
-                        isOverdue(selectedInvoice)
-                          ? 'text-destructive font-medium'
-                          : 'font-medium'
-                      }
+                      className={cn(
+                        'font-medium',
+                        isOverdue(selectedInvoice) && 'text-destructive'
+                      )}
                     >
                       {formatDate(selectedInvoice.dueDate)}
                       {isOverdue(selectedInvoice) && (

@@ -30,8 +30,10 @@ import type {
   VendorListResponse,
   ProductListResponse,
 } from '@/types/services';
+import { cn } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -39,6 +41,7 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
@@ -528,13 +531,11 @@ export function BusinessPurchaseOrders({
                           {po.currency}
                         </TableCell>
                         <TableCell>
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[po.status] ?? ''}`}
-                          >
+                          <Badge className={cn(STATUS_COLORS[po.status] ?? '')}>
                             {po.status
                               .replaceAll('_', ' ')
                               .replaceAll(/\b\w/g, (l) => l.toUpperCase())}
-                          </span>
+                          </Badge>
                         </TableCell>
                         <TableCell>
                           {hasActions && (
@@ -710,30 +711,30 @@ export function BusinessPurchaseOrders({
                 {d.lineItems} <span className="text-destructive">*</span>
               </Label>
               <div className="overflow-hidden rounded-md border">
-                <table className="w-full text-sm">
-                  <thead className="bg-muted/50">
-                    <tr>
-                      <th className="p-2 text-start font-medium">
+                <Table>
+                  <TableHeader className="bg-muted/50">
+                    <TableRow>
+                      <TableHead className="text-start">
                         {d.lineItemDescription}
-                      </th>
-                      <th className="w-20 p-2 text-end font-medium">{d.qty}</th>
-                      <th className="w-28 p-2 text-end font-medium">
+                      </TableHead>
+                      <TableHead className="w-20 text-end">{d.qty}</TableHead>
+                      <TableHead className="w-28 text-end">
                         {d.unitPrice}
-                      </th>
-                      <th className="w-24 p-2 text-end font-medium">
+                      </TableHead>
+                      <TableHead className="w-24 text-end">
                         {d.amount}
-                      </th>
-                      <th className="w-8" />
-                    </tr>
-                  </thead>
-                  <tbody>
+                      </TableHead>
+                      <TableHead className="w-8" />
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {lineItems.map((line, idx) => {
                       const lineTotal =
                         (Number.parseFloat(line.orderedQuantity) || 0) *
                         (Number.parseFloat(line.unitPrice) || 0);
                       return (
-                        <tr key={idx} className="border-t">
-                          <td className="p-1">
+                        <TableRow key={idx} className="border-t">
+                          <TableCell className="p-1">
                             <Select
                               value={line.productId}
                               onValueChange={(v) => {
@@ -775,8 +776,8 @@ export function BusinessPurchaseOrders({
                                 ))}
                               </SelectContent>
                             </Select>
-                          </td>
-                          <td className="p-1">
+                          </TableCell>
+                          <TableCell className="p-1">
                             <Input
                               type="number"
                               min="1"
@@ -790,8 +791,8 @@ export function BusinessPurchaseOrders({
                                 )
                               }
                             />
-                          </td>
-                          <td className="p-1">
+                          </TableCell>
+                          <TableCell className="p-1">
                             <Input
                               type="number"
                               min="0"
@@ -802,13 +803,13 @@ export function BusinessPurchaseOrders({
                                 updateLine(idx, 'unitPrice', e.target.value)
                               }
                             />
-                          </td>
-                          <td className="text-muted-foreground p-2 text-end">
+                          </TableCell>
+                          <TableCell className="text-muted-foreground text-end">
                             {lineTotal.toLocaleString(undefined, {
                               minimumFractionDigits: 2,
                             })}
-                          </td>
-                          <td className="p-1 text-center">
+                          </TableCell>
+                          <TableCell className="p-1 text-center">
                             <Button
                               type="button"
                               variant="ghost"
@@ -819,25 +820,25 @@ export function BusinessPurchaseOrders({
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
-                          </td>
-                        </tr>
+                          </TableCell>
+                        </TableRow>
                       );
                     })}
-                  </tbody>
-                  <tfoot className="bg-muted/30 border-t">
-                    <tr>
-                      <td colSpan={3} className="p-2 text-end font-semibold">
+                  </TableBody>
+                  <TableFooter className="bg-muted/30 border-t">
+                    <TableRow>
+                      <TableCell colSpan={3} className="text-end font-semibold">
                         Total (TND)
-                      </td>
-                      <td className="p-2 text-end font-bold">
+                      </TableCell>
+                      <TableCell className="text-end font-bold">
                         {totalAmount.toLocaleString(undefined, {
                           minimumFractionDigits: 2,
                         })}
-                      </td>
-                      <td />
-                    </tr>
-                  </tfoot>
-                </table>
+                      </TableCell>
+                      <TableCell />
+                    </TableRow>
+                  </TableFooter>
+                </Table>
               </div>
               <Button
                 type="button"
@@ -935,34 +936,32 @@ export function BusinessPurchaseOrders({
           <div className="space-y-3 py-2">
             <p className="text-muted-foreground text-sm">{d.receiveHint}</p>
             <div className="overflow-hidden rounded-md border">
-              <table className="w-full text-sm">
-                <thead className="bg-muted/50">
-                  <tr>
-                    <th className="p-2 text-start font-medium">
-                      {d.columnItem}
-                    </th>
-                    <th className="w-20 p-2 text-end font-medium">
+              <Table>
+                <TableHeader className="bg-muted/50">
+                  <TableRow>
+                    <TableHead className="text-start">{d.columnItem}</TableHead>
+                    <TableHead className="w-20 text-end">
                       {d.columnOrdered}
-                    </th>
-                    <th className="w-24 p-2 text-end font-medium">
+                    </TableHead>
+                    <TableHead className="w-24 text-end">
                       {d.columnAlreadyRcvd}
-                    </th>
-                    <th className="w-24 p-2 text-end font-medium">
+                    </TableHead>
+                    <TableHead className="w-24 text-end">
                       {d.columnReceivingNow}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {receiveDialog.po?.lineItems.map((item: POLineItem) => (
-                    <tr key={item.id} className="border-t">
-                      <td className="p-2">{item.productName}</td>
-                      <td className="text-muted-foreground p-2 text-end">
+                    <TableRow key={item.id} className="border-t">
+                      <TableCell>{item.productName}</TableCell>
+                      <TableCell className="text-muted-foreground text-end">
                         {item.orderedQuantity}
-                      </td>
-                      <td className="text-muted-foreground p-2 text-end">
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-end">
                         {item.receivedQuantity ?? 0}
-                      </td>
-                      <td className="p-1">
+                      </TableCell>
+                      <TableCell className="p-1">
                         <Input
                           type="number"
                           min="0"
@@ -979,11 +978,11 @@ export function BusinessPurchaseOrders({
                             }))
                           }
                         />
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
             </div>
           </div>
           <DialogFooter>

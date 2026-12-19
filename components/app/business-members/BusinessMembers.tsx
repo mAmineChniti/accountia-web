@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 
 import { BusinessService } from '@/lib/requests';
+import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -172,7 +173,7 @@ export function BusinessMembers({
                 <CardTitle className="flex items-center gap-2 text-base">
                   <Icon className="h-4 w-4" />
                   {meta.label}
-                  <Badge variant="secondary" className={meta.badge}>
+                  <Badge variant="secondary" className={cn(meta.badge)}>
                     {list.length}
                   </Badge>
                 </CardTitle>

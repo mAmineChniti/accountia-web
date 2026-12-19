@@ -575,9 +575,7 @@ export default function BusinessAccountant({
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid gap-2">
-              <label className="text-sm font-medium">
-                {t.createJobDialog.periodLabel}
-              </label>
+              <Label>{t.createJobDialog.periodLabel}</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button

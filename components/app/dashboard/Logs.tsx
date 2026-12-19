@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/table';
 import { localizeErrorMessage } from '@/lib/error-localization';
 import { AuditService } from '@/lib/requests';
+import { cn } from '@/lib/utils';
 import type { Dictionary } from '@/get-dictionary';
 import type { Locale } from '@/i18n-config';
 import {
@@ -106,7 +107,7 @@ export default function Logs({
 }) {
   const t = dictionary.admin.logs;
   const isArabic = lang === 'ar';
-  const dateColumnClass = isArabic ? 'text-right' : 'text-left';
+  const dateColumnClass = cn(isArabic ? 'text-right' : 'text-left');
   const [page, setPage] = useState(1);
   const [actionFilter, setActionFilter] = useState<string>(ALL_ACTIONS);
   const [search, setSearch] = useState('');

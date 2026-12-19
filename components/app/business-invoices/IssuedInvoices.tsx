@@ -27,6 +27,7 @@ import { type Locale } from '@/i18n-config';
 import { type Dictionary } from '@/get-dictionary';
 import { formatDate } from '@/lib/date-utils';
 import { getStatusLabel } from '@/lib/status-labels';
+import { cn } from '@/lib/utils';
 import {
   Card,
   CardContent,
@@ -591,11 +592,10 @@ export function IssuedInvoices({
               variant={filterStatus === 'PODIUM' ? 'default' : 'outline'}
               onClick={() => setFilterStatus('PODIUM')}
               disabled={isFetching}
-              className={
-                filterStatus === 'PODIUM'
-                  ? 'bg-amber-500 hover:bg-amber-600 dark:bg-amber-600 dark:hover:bg-amber-700'
-                  : ''
-              }
+              className={cn(
+                filterStatus === 'PODIUM' &&
+                  'bg-amber-500 hover:bg-amber-600 dark:bg-amber-600 dark:hover:bg-amber-700'
+              )}
             >
               {t.topPayingClientsFilter}
             </Button>
@@ -738,7 +738,7 @@ export function IssuedInvoices({
                         {invoice.currency}
                       </TableCell>
                       <TableCell>
-                        <Badge className={STATUS_COLORS[invoice.status]}>
+                        <Badge className={cn(STATUS_COLORS[invoice.status])}>
                           <span className="mr-1">
                             {STATUS_ICONS[invoice.status]}
                           </span>

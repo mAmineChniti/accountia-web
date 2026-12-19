@@ -10,6 +10,7 @@ import { CommentsService } from '@/lib/requests';
 import type { Comment, CommentListResponse } from '@/types/services';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 import { Textarea } from '@/components/ui/textarea';
 import { type Dictionary } from '@/get-dictionary';
 
@@ -195,7 +196,10 @@ export function CommentsSidebar({
                 </div>
               ) : (
                 <p
-                  className={`text-sm ${comment.isDeleted ? 'text-muted-foreground italic' : ''}`}
+                  className={cn(
+                    'text-sm',
+                    comment.isDeleted && 'text-muted-foreground italic'
+                  )}
                 >
                   {comment.body}
                 </p>

@@ -19,8 +19,10 @@ import { toast } from 'sonner';
 import { type Dictionary } from '@/get-dictionary';
 import { VendorsService } from '@/lib/requests';
 import type { Vendor, VendorListResponse } from '@/types/services';
+import { cn } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -402,12 +404,12 @@ export function BusinessVendors({
                         TND
                       </TableCell>
                       <TableCell>
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[vendor.status] ?? ''}`}
+                        <Badge
+                          className={cn(STATUS_COLORS[vendor.status] ?? '')}
                         >
                           {vendor.status.charAt(0).toUpperCase() +
                             vendor.status.slice(1)}
-                        </span>
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <DropdownMenu>

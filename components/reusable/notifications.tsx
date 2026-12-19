@@ -148,8 +148,9 @@ export function Notifications({
               <div className="flex flex-col">
                 {notifications.map((notification, index) => (
                   <div key={notification.id}>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
                       onClick={() => {
                         if (!notification.isRead) {
                           markAsRead(notification.id);
@@ -157,7 +158,7 @@ export function Notifications({
                       }}
                       disabled={isMarkingAsRead}
                       className={cn(
-                        'hover:bg-accent w-full px-4 py-3 text-start transition-colors',
+                        'hover:bg-accent h-auto w-full justify-start rounded-none px-4 py-3 text-start whitespace-normal transition-colors',
                         !notification.isRead && 'bg-blue-50 dark:bg-blue-950/20'
                       )}
                     >
@@ -191,7 +192,7 @@ export function Notifications({
                           </div>
                         )}
                       </div>
-                    </button>
+                    </Button>
 
                     {index < notifications.length - 1 && (
                       <Separator className="m-0" />

@@ -647,7 +647,9 @@ export function ReceivedInvoices({
                         {invoice.currency}
                       </TableCell>
                       <TableCell>
-                        <Badge className={STATUS_COLORS[invoice.invoiceStatus]}>
+                        <Badge
+                          className={cn(STATUS_COLORS[invoice.invoiceStatus])}
+                        >
                           <span className="mr-1">
                             {STATUS_ICONS[invoice.invoiceStatus]}
                           </span>

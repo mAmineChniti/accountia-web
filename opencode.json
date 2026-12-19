@@ -5,6 +5,11 @@
       "command": ["gortex", "mcp"],
       "enabled": true,
       "type": "local"
+    },
+    "shadcn": {
+      "type": "local",
+      "command": ["npx", "shadcn@latest", "mcp"],
+      "enabled": true
     }
   }
 }

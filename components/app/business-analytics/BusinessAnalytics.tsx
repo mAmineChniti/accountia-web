@@ -26,6 +26,15 @@ import type { AnalyticsDashboardResponse } from '@/types/services';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import {
   Select,
   SelectContent,
@@ -33,6 +42,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 export function BusinessAnalytics({
   businessId,
@@ -253,7 +263,16 @@ export function BusinessAnalytics({
                       </div>
                       <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
                         <div
-                          className={`h-full rounded-full transition-all ${i === 0 ? 'bg-green-500' : i === 1 ? 'bg-yellow-500' : i === 2 ? 'bg-orange-500' : 'bg-red-500'}`}
+                          className={cn(
+                            'h-full rounded-full transition-all',
+                            i === 0
+                              ? 'bg-green-500'
+                              : i === 1
+                                ? 'bg-yellow-500'
+                                : i === 2
+                                  ? 'bg-orange-500'
+                                  : 'bg-red-500'
+                          )}
                           style={{
                             width: `${Math.min(100, (bucket.amount / maxArAmount) * 100)}%`,
                           }}
@@ -283,47 +302,49 @@ export function BusinessAnalytics({
             <Skeleton className="h-64 w-full" />
           ) : dashboard?.cashFlowForecast &&
             dashboard.cashFlowForecast.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b text-left">
-                    <th className="pb-2 font-semibold">{t.dueDate}</th>
-                    <th className="pb-2 font-semibold">{t.invoice}</th>
-                    <th className="pb-2 font-semibold">{t.client}</th>
-                    <th className="pb-2 text-right font-semibold">
-                      {t.expectedInflow}
-                    </th>
-                    <th className="pb-2 font-semibold">{t.status}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {dashboard.cashFlowForecast.map((item, i) => (
-                    <tr key={i} className="hover:bg-muted/50 border-b">
-                      <td className="py-2">
-                        {new Date(item.date).toLocaleDateString()}
-                      </td>
-                      <td className="py-2 font-mono text-xs">
-                        {item.invoiceNumber}
-                      </td>
-                      <td className="py-2">{item.recipientName}</td>
-                      <td className="py-2 text-right font-medium text-green-600">
-                        {item.expectedInflow.toLocaleString(undefined, {
-                          minimumFractionDigits: 2,
-                        })}{' '}
-                        {currency}
-                      </td>
-                      <td className="py-2">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-xs ${item.status === 'overdue' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700'}`}
-                        >
-                          {getForecastStatusLabel(item.status)}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="text-start">{t.dueDate}</TableHead>
+                  <TableHead className="text-start">{t.invoice}</TableHead>
+                  <TableHead className="text-start">{t.client}</TableHead>
+                  <TableHead className="text-end">{t.expectedInflow}</TableHead>
+                  <TableHead className="text-end">{t.status}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {dashboard.cashFlowForecast.map((item, i) => (
+                  <TableRow key={i}>
+                    <TableCell className="text-start">
+                      {new Date(item.date).toLocaleDateString()}
+                    </TableCell>
+                    <TableCell className="text-start font-mono text-xs">
+                      {item.invoiceNumber}
+                    </TableCell>
+                    <TableCell className="text-start">
+                      {item.recipientName}
+                    </TableCell>
+                    <TableCell className="text-end font-medium text-green-600 dark:text-green-400">
+                      {item.expectedInflow.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                      })}{' '}
+                      {currency}
+                    </TableCell>
+                    <TableCell className="text-end">
+                      <Badge
+                        variant={
+                          item.status === 'overdue'
+                            ? 'destructive'
+                            : 'secondary'
+                        }
+                      >
+                        {getForecastStatusLabel(item.status)}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           ) : (
             <p className="text-muted-foreground py-8 text-center text-sm">
               {t.noOutstandingInvoices}

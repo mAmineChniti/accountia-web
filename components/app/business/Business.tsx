@@ -35,6 +35,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { cn } from '@/lib/utils';
 
 export function Business({
   businessId,
@@ -178,7 +179,7 @@ export function Business({
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <h1 className="text-3xl font-bold tracking-tight">{business.name}</h1>
-          <Badge className={getStatusColorClass(business.status)}>
+          <Badge className={cn(getStatusColorClass(business.status))}>
             {business.status.charAt(0).toUpperCase() + business.status.slice(1)}
           </Badge>
         </div>
@@ -410,11 +411,12 @@ export function Business({
           ) : (
             <div className="space-y-2">
               {clients.map((client) => (
-                <button
+                <Button
                   type="button"
                   key={client.id}
+                  variant="ghost"
                   onClick={() => setSelectedClient(client)}
-                  className="border-border hover:bg-accent hover:text-accent-foreground focus:ring-ring w-full rounded-lg border p-3 text-start transition-colors focus:ring-2 focus:outline-none"
+                  className="border-border hover:bg-accent hover:text-accent-foreground focus:ring-ring flex h-auto w-full flex-col items-stretch justify-start rounded-lg border p-3 text-start whitespace-normal transition-colors focus:ring-2 focus:outline-none"
                 >
                   <div className="flex items-center justify-between">
                     <div>
@@ -426,7 +428,7 @@ export function Business({
                       </p>
                     </div>
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           )}
