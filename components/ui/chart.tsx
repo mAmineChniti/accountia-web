@@ -1,23 +1,15 @@
 'use client';
 
 import * as React from 'react';
+import { cn } from 'cn';
 import * as RechartsPrimitive from 'recharts';
 import type { TooltipValueType } from 'recharts';
-
-import { cn } from '@/lib/utils';
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: '', dark: '.dark' } as const;
 
 const INITIAL_DIMENSION = { width: 320, height: 200 } as const;
 type TooltipNameType = number | string;
-
-const sanitizeChartId = (value: string): string =>
-  value.replaceAll(/[^a-zA-Z0-9_-]/g, '-');
-
-const SAFE_CSS_VAR_KEY = /^[a-zA-Z0-9_-]+$/;
-const SAFE_COLOR_VALUE =
-  /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\)|var\(--[a-zA-Z0-9_-]+\))$/;
 
 export type ChartConfig = Record<
   string,
@@ -64,7 +56,7 @@ function ChartContainer({
   };
 }) {
   const uniqueId = React.useId();
-  const chartId = sanitizeChartId(`chart-${id ?? uniqueId}`);
+  const chartId = `chart-${id ?? uniqueId.replace(/:/g, '')}`;
 
   return (
     <ChartContext.Provider value={{ config }}>
@@ -89,30 +81,9 @@ function ChartContainer({
 }
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config)
-    .filter(([key]) => SAFE_CSS_VAR_KEY.test(key))
-    .map(([key, itemConfig]) => {
-      const sanitizedTheme = itemConfig.theme
-        ? (Object.fromEntries(
-            Object.entries(itemConfig.theme).filter(
-              ([, value]) =>
-                typeof value === 'string' && SAFE_COLOR_VALUE.test(value)
-            )
-          ) as Record<keyof typeof THEMES, string>)
-        : undefined;
-
-      const sanitizedColor =
-        typeof itemConfig.color === 'string' &&
-        SAFE_COLOR_VALUE.test(itemConfig.color)
-          ? itemConfig.color
-          : undefined;
-
-      return [
-        key,
-        { ...itemConfig, theme: sanitizedTheme, color: sanitizedColor },
-      ] as const;
-    })
-    .filter(([, itemConfig]) => itemConfig.theme ?? itemConfig.color);
+  const colorConfig = Object.entries(config).filter(
+    ([, config]) => config.theme ?? config.color
+  );
 
   if (!colorConfig.length) {
     return null;
@@ -124,7 +95,7 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart="${id}"] {
+${prefix} [data-chart=${id}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =

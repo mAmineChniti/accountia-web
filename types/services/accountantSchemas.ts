@@ -3,7 +3,7 @@ import { z } from 'zod';
 const DateSchema = z
   .string()
   .refine((val) => !Number.isNaN(Date.parse(val)), {
-    message: 'Invalid ISO datetime',
+    error: 'Invalid ISO datetime',
   })
   .transform((val) => new Date(val));
 
@@ -14,7 +14,7 @@ export const CreateAccountingJobSchema = z
     periodEnd: DateSchema,
   })
   .refine((data) => data.periodEnd.getTime() >= data.periodStart.getTime(), {
-    message: 'Period end must be after or equal to period start',
+    error: 'Period end must be after or equal to period start',
     path: ['periodEnd'],
   })
   .refine(
@@ -22,7 +22,7 @@ export const CreateAccountingJobSchema = z
       data.periodEnd.getTime() - data.periodStart.getTime() <=
       365 * 24 * 60 * 60 * 1000,
     {
-      message: 'Period length must not exceed 365 days',
+      error: 'Period length must not exceed 365 days',
       path: ['periodEnd'],
     }
   );

@@ -22,7 +22,7 @@ export const RegisterSchema = z.object({
   phoneNumber: z.string().optional(),
   acceptTerms: z
     .boolean()
-    .refine((value) => value === true, { message: 'Terms must be accepted' }),
+    .refine((value) => value === true, { error: 'Terms must be accepted' }),
   profilePicture: z.string().optional(),
 });
 

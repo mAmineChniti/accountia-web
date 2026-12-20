@@ -10,7 +10,10 @@ import reactCompiler from 'eslint-plugin-react-compiler';
 import eslintPluginJsonc from 'eslint-plugin-jsonc';
 
 const eslintConfig = defineConfig([
-  unicornPlugin.configs.all,
+  {
+    ...unicornPlugin.configs.all,
+    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+  },
   ...nextVitals,
   ...nextTs,
   ...eslintPluginJsonc.configs['recommended-with-jsonc'],

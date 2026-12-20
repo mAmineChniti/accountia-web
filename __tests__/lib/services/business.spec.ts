@@ -22,11 +22,23 @@ jest.mock('@/lib/requests', () => {
 });
 
 describe('BusinessService', () => {
-  let mockClient: ReturnType<typeof createAuthenticatedClient>;
+  let mockClient: {
+    get: jest.Mock;
+    post: jest.Mock;
+    patch: jest.Mock;
+    delete: jest.Mock;
+    put: jest.Mock;
+  };
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockClient = createAuthenticatedClient();
+    mockClient = createAuthenticatedClient() as unknown as {
+      get: jest.Mock;
+      post: jest.Mock;
+      patch: jest.Mock;
+      delete: jest.Mock;
+      put: jest.Mock;
+    };
   });
 
   describe('getMyBusinesses', () => {

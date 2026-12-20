@@ -3,7 +3,7 @@ import { arSA } from 'react-day-picker/locale';
 import { type Locale } from '@/i18n-config';
 
 export function formatDate(
-  date: Date | string | null | undefined,
+  date?: Date | string | null,
   lang: Locale = 'en'
 ): string {
   if (!date) return '-';
@@ -24,7 +24,7 @@ export function formatDate(
   );
 }
 
-export function formatDateLong(date: Date | string | null | undefined): string {
+export function formatDateLong(date?: Date | string | null): string {
   if (!date) return '-';
 
   const dateObj = typeof date === 'string' ? new Date(date) : date;
@@ -42,7 +42,7 @@ export function getCalendarDirection(lang: Locale): 'rtl' | 'ltr' {
   return lang === 'ar' ? 'rtl' : 'ltr';
 }
 
-export function dateToISOString(date: Date | null | undefined): string {
+export function dateToISOString(date?: Date | null): string {
   if (!date) return '';
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');

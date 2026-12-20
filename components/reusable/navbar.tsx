@@ -66,7 +66,7 @@ export default function Navbar({
                 fill
                 className="object-contain"
                 sizes="40px"
-                priority
+                preload
               />
             </div>
             <span className="text-primary text-2xl font-bold tracking-tight">

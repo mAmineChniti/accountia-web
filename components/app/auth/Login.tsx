@@ -95,8 +95,7 @@ export default function Login({
 
   const handleAuthSuccess = async (
     response:
-      | AuthResponseDto
-      | { tempToken: string; twoFactorRequired: boolean },
+      AuthResponseDto | { tempToken: string; twoFactorRequired: boolean },
     email?: string
   ) => {
     if ('tempToken' in response) {

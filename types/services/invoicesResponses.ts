@@ -10,15 +10,10 @@ export type InvoiceStatus =
   | 'ARCHIVED';
 
 export type InvoiceRecipientType =
-  | 'PLATFORM_BUSINESS'
-  | 'PLATFORM_INDIVIDUAL'
-  | 'EXTERNAL';
+  'PLATFORM_BUSINESS' | 'PLATFORM_INDIVIDUAL' | 'EXTERNAL';
 
 export type RecipientResolutionStatus =
-  | 'RESOLVED'
-  | 'PENDING'
-  | 'CLAIMED'
-  | 'NEVER_RESOLVED';
+  'RESOLVED' | 'PENDING' | 'CLAIMED' | 'NEVER_RESOLVED';
 
 export interface InvoiceLineItemResponseDto {
   id: string;

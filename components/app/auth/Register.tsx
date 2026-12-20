@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
@@ -66,11 +66,11 @@ const makeRegisterFormSchema = (messages: {
     confirmPassword: z.string().min(1, messages.confirmPasswordRequired),
   })
     .refine((data) => data.password === data.confirmPassword, {
-      message: messages.passwordsNotMatch,
+      error: messages.passwordsNotMatch,
       path: ['confirmPassword'],
     })
     .refine((data) => data.acceptTerms === true, {
-      message: messages.acceptTermsRequired,
+      error: messages.acceptTermsRequired,
       path: ['acceptTerms'],
     });
 
@@ -116,6 +116,11 @@ export default function Register({
       phoneNumber: '',
     },
     mode: 'onChange',
+  });
+
+  const acceptTerms = useWatch({
+    control: form.control,
+    name: 'acceptTerms',
   });
 
   const registerMutation = useMutation({
@@ -579,9 +584,7 @@ export default function Register({
               <Button
                 type="submit"
                 className="w-full"
-                disabled={
-                  registerMutation.isPending || !form.watch('acceptTerms')
-                }
+                disabled={registerMutation.isPending || !acceptTerms}
                 aria-describedby="acceptTerms-error"
               >
                 {registerMutation.isPending
