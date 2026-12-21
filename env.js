@@ -7,7 +7,12 @@ export const env = createEnv({
    * isn't built with invalid env vars.
    */
   server: {
-    NODE_ENV: z.enum(['development', 'test', 'production']),
+    // Next.js sets NODE_ENV for dev/build/test, but CLI commands such as
+    // `next upgrade` load next.config.ts without it. Default to development
+    // so config loading doesn't fail.
+    NODE_ENV: z
+      .enum(['development', 'test', 'production'])
+      .default('development'),
   },
 
   /**

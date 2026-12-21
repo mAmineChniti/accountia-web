@@ -54,11 +54,6 @@ const eslintConfig = defineConfig([
       'unicorn/prevent-abbreviations': 'off',
       'unicorn/filename-case': 'off',
     },
-    settings: {
-      react: {
-        version: '19',
-      },
-    },
   },
   {
     linterOptions: {

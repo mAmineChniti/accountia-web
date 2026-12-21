@@ -105,6 +105,7 @@ export default function BusinessApplication({
           <CardContent className="pt-6">
             <Form {...form}>
               <form
+                method="post"
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-8"
               >

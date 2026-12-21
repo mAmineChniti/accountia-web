@@ -512,6 +512,7 @@ export default function Profile({
               <CardContent className="pt-6">
                 <Form {...accountForm}>
                   <form
+                    method="post"
                     onSubmit={accountForm.handleSubmit(onSubmitAccount)}
                     className="space-y-8"
                   >
@@ -757,6 +758,7 @@ export default function Profile({
               <CardContent className="pt-6">
                 <Form {...securityForm}>
                   <form
+                    method="post"
                     onSubmit={securityForm.handleSubmit(onSubmitSecurity)}
                     className="space-y-8"
                   >

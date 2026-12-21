@@ -293,6 +293,7 @@ export function CreateBusinessInvoicePage({
 
       <Form {...form}>
         <form
+          method="post"
           onSubmit={form.handleSubmit(onSubmit, onError)}
           className="space-y-6"
         >

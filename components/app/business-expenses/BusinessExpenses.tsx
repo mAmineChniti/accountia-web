@@ -394,6 +394,7 @@ export function BusinessExpenses({
               </DialogHeader>
               <Form {...form}>
                 <form
+                  method="post"
                   onSubmit={form.handleSubmit((d) => createMutation.mutate(d))}
                   className="space-y-4"
                 >

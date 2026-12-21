@@ -235,7 +235,11 @@ export default function Login({
         </CardHeader>
         <CardContent className="space-y-4">
           {twoFA ? (
-            <form onSubmit={handleOtpSubmit} className="space-y-4">
+            <form
+              method="post"
+              onSubmit={handleOtpSubmit}
+              className="space-y-4"
+            >
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label className="text-sm font-medium">
@@ -284,7 +288,11 @@ export default function Login({
               </div>
             </form>
           ) : (
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form
+              method="post"
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-4"
+            >
               <Form {...form}>
                 <fieldset className="space-y-4">
                   <FormField

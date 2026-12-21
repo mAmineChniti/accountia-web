@@ -213,7 +213,11 @@ export default function Register({
         </CardHeader>
         <CardContent className="space-y-4">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <form
+              method="post"
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-4"
+            >
               <fieldset
                 className="grid grid-cols-1 gap-4 sm:grid-cols-2"
                 aria-label={dictionary.pages.register.personalInfoLabel}
